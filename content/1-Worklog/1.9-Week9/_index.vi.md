@@ -16,13 +16,11 @@ Trong Tuần 9 (09–15/11/2026), tôi tiếp tục chuẩn bị demo của FCAJ
 
 ### Nhật ký công việc theo ngày
 
-Các buổi dự án được tổng hợp theo khoảng tuần thực hiện.
-
 | Thứ | Công việc đã hoàn thành | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| Buổi dự án 1 | Chuẩn bị dữ liệu demo gồm đội thi, cuộc thi, rubric, repository mẫu và bài nộp để minh họa các bước đăng ký, nộp bài và chấm điểm. | 09–15/11/2026 | 09–15/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
-| Buổi dự án 2 | Rà luồng frontend–backend: đối chiếu thao tác trên giao diện với API, quyền của từng vai trò và trạng thái cuộc thi; ghi lại các điểm cần thống nhất để trao đổi với thành viên liên quan. | 09–15/11/2026 | 09–15/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
-| Buổi dự án 3 | Rà kịch bản AI hỗ trợ chấm: thống nhất đầu vào repository/rubric, trạng thái xử lý và cách hiển thị kết quả; làm rõ phần AI đưa ra gợi ý và phần giám khảo quyết định. | 09–15/11/2026 | 09–15/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
+| Thứ Ba | Chuẩn bị dữ liệu demo gồm đội thi, cuộc thi, rubric, repository mẫu và bài nộp để minh họa các bước đăng ký, nộp bài và chấm điểm. | 10/11/2026 | 10/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
+| Thứ Năm | Rà luồng frontend–backend: đối chiếu thao tác trên giao diện với API, quyền của từng vai trò và trạng thái cuộc thi; ghi lại các điểm cần thống nhất để trao đổi với thành viên liên quan. | 12/11/2026 | 12/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
+| Thứ Sáu | Rà kịch bản AI hỗ trợ chấm: thống nhất đầu vào repository/rubric, trạng thái xử lý và cách hiển thị kết quả; làm rõ phần AI đưa ra gợi ý và phần giám khảo quyết định. | 13/11/2026 | 13/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
 
 ### Kết quả đã ghi nhận
 

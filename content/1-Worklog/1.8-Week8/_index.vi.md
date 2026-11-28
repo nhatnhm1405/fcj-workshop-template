@@ -17,12 +17,10 @@ Trong Tuần 8 (02–08/11/2026), tôi chuẩn bị kịch bản demo cho FCAJ H
 
 ### Nhật ký công việc theo ngày
 
-Các buổi dự án được tổng hợp theo khoảng tuần thực hiện.
-
 | Thứ | Công việc đã hoàn thành | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| Buổi dự án 1 | Chuẩn bị kịch bản demo theo các vai trò: đăng ký đội, nộp bài, chấm điểm và xem kết quả. Liệt kê tài khoản và dữ liệu cần có cho từng bước, đối chiếu với phạm vi trong Proposal. | 02–08/11/2026 | 02–08/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
-| 3 | Lên văn phòng (lịch chuyên cần: Completed). | 03/11/2026 | 03/11/2026 | Lịch chuyên cần cá nhân do người dùng cung cấp ngày 17/11/2026 (Completed) |
+| Thứ Ba | Lên văn phòng (lịch chuyên cần: Completed). | 03/11/2026 | 03/11/2026 | Lịch chuyên cần cá nhân do người dùng cung cấp ngày 17/11/2026 (Completed) |
+| Thứ Năm | Chuẩn bị kịch bản demo theo các vai trò: đăng ký đội, nộp bài, chấm điểm và xem kết quả. Liệt kê tài khoản và dữ liệu cần có cho từng bước, đối chiếu với phạm vi trong Proposal. | 05/11/2026 | 05/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
 | Chủ nhật | Đăng Blog 1 về Load Balancing và điểm nghẽn database lên AWS Study Group VN, kèm sơ đồ ALB, hai EC2 và RDS. | 08/11/2026 | 08/11/2026 | [Bài đăng Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2325121871586105); ảnh bài đăng do tác giả cung cấp |
 
 ### Kết quả đã ghi nhận

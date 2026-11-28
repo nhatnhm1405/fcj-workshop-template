@@ -17,14 +17,12 @@ Trong Tuần 10 (16–22/11/2026), tôi chạy thử kịch bản demo, chuẩn 
 
 ### Nhật ký công việc theo ngày
 
-Các buổi dự án được tổng hợp theo khoảng tuần thực hiện.
-
 | Thứ | Công việc đã hoàn thành | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| Buổi dự án 1 | Chạy thử các bước demo bằng tài khoản mẫu; rà lỗi hoặc thao tác chưa thuận tiện, tổng hợp các điểm cần chỉnh và phân công phần việc liên quan cho các thành viên. | 16–22/11/2026 | 16–22/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
-| Buổi dự án 2 | Chuẩn bị trình bày giải pháp AWS: liên hệ từng bước demo với các thành phần trong kiến trúc đang đề xuất, rà cách giải thích luồng dữ liệu và cập nhật checklist demo. | 16–22/11/2026 | 16–22/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
-| 3 | Lên văn phòng; ghi nhận hoàn thành theo xác nhận cá nhân. | 17/11/2026 | 17/11/2026 | Lịch chuyên cần cá nhân (Checked In) và xác nhận cá nhân ngày 17/11/2026 |
-| 5 | Đăng Blog 2 về tách luồng xem sản phẩm và đặt hàng bằng ALB path-based routing, kèm sơ đồ minh họa. | 19/11/2026 | 19/11/2026 | [Bài đăng Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2340611743370451); ảnh bài đăng do tác giả cung cấp |
+| Thứ Ba | Lên văn phòng; ghi nhận hoàn thành theo xác nhận cá nhân. | 17/11/2026 | 17/11/2026 | Lịch chuyên cần cá nhân (Checked In) và xác nhận cá nhân ngày 17/11/2026 |
+| Thứ Năm | Đăng Blog 2 về tách luồng xem sản phẩm và đặt hàng bằng ALB path-based routing, kèm sơ đồ minh họa. | 19/11/2026 | 19/11/2026 | [Bài đăng Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2340611743370451); ảnh bài đăng do tác giả cung cấp |
+| Thứ Sáu | Chạy thử các bước demo bằng tài khoản mẫu; rà lỗi hoặc thao tác chưa thuận tiện, tổng hợp các điểm cần chỉnh và phân công phần việc liên quan cho các thành viên. | 20/11/2026 | 20/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
+| Thứ Bảy | Chuẩn bị trình bày giải pháp AWS: liên hệ từng bước demo với các thành phần trong kiến trúc đang đề xuất, rà cách giải thích luồng dữ liệu và cập nhật checklist demo. | 21/11/2026 | 21/11/2026 | Ghi nhận công việc cá nhân; [Proposal]({{< relref "2-Proposal" >}}) |
 
 ### Kết quả đã ghi nhận
 

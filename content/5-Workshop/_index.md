@@ -8,6 +8,18 @@ pre: " <b> 5. </b> "
 
 # Deploying whole SEAL Hackathon Management System on AWS
 
+#### Team Members
+
+Class: FCAJ - FPT - Season 4.
+
+| Full name | Student ID | Major | Role |
+| --- | --- | --- | --- |
+| Nguyễn Huỳnh Minh Nhật | SE200024 | Software Engineering | Tech Lead, Full Stack Developer |
+| Nguyễn Huỳnh Khánh Trang | SE200942 | Software Engineering | Frontend Developer |
+| Nguyễn Lê Hữu Khánh | SE200060 | Software Engineering | Backend Developer |
+| Trần Vương Quân | SE200931 | Software Engineering | Backend Developer |
+| Triệu Minh Quân | SE204710 | Artificial Intelligence | AI Developer |
+
 #### Overview
 
 SEAL is a web platform for running a student hackathon end to end: team registration, rounds and timers, submissions, judging with rubrics, results and awards. Judges can also ask an AI assistant to read a team's GitHub repository and propose a first evaluation, which the judge then reviews.

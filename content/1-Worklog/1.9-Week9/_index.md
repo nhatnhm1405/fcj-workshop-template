@@ -16,13 +16,11 @@ During Week 9 (9–15 November 2026), I continued preparing the FCAJ Hackathon S
 
 ### Daily Worklog
 
-Project sessions are recorded within their week of activity.
-
 | Day | Completed work | Start date | Completion date | References |
 | --- | --- | --- | --- | --- |
-| Project session 1 | Prepared demo data including teams, a contest, a rubric, a sample repository and submissions to illustrate registration, submission and scoring. | 9–15 November 2026 | 9–15 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
-| Project session 2 | Reviewed frontend–backend flows by comparing UI actions with APIs, role permissions and contest states; recorded points requiring agreement for discussion with the relevant teammates. | 9–15 November 2026 | 9–15 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
-| Project session 3 | Reviewed the AI-assisted scoring scenario, agreeing on repository/rubric inputs, processing states and result presentation; clarified where AI provides suggestions and where human judges make decisions. | 9–15 November 2026 | 9–15 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
+| Tuesday | Prepared demo data including teams, a contest, a rubric, a sample repository and submissions to illustrate registration, submission and scoring. | 10 November 2026 | 10 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
+| Thursday | Reviewed frontend–backend flows by comparing UI actions with APIs, role permissions and contest states; recorded points requiring agreement for discussion with the relevant teammates. | 12 November 2026 | 12 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
+| Friday | Reviewed the AI-assisted scoring scenario, agreeing on repository/rubric inputs, processing states and result presentation; clarified where AI provides suggestions and where human judges make decisions. | 13 November 2026 | 13 November 2026 | Personal activity record; [Proposal]({{< relref "2-Proposal" >}}) |
 
 ### Results Recorded
 

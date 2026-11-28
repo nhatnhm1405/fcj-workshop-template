@@ -8,6 +8,18 @@ pre: " <b> 5. </b> "
 
 # Triển khai toàn bộ SEAL Hackathon Management System trên AWS
 
+#### Thành viên nhóm
+
+Lớp: FCAJ - FPT - Season 4.
+
+| Họ và tên | Mã sinh viên | Ngành | Vai trò |
+| --- | --- | --- | --- |
+| Nguyễn Huỳnh Minh Nhật | SE200024 | Kỹ thuật Phần mềm | Tech Lead, Full Stack Developer |
+| Nguyễn Huỳnh Khánh Trang | SE200942 | Kỹ thuật Phần mềm | Frontend Developer |
+| Nguyễn Lê Hữu Khánh | SE200060 | Kỹ thuật Phần mềm | Backend Developer |
+| Trần Vương Quân | SE200931 | Kỹ thuật Phần mềm | Backend Developer |
+| Triệu Minh Quân | SE204710 | Trí tuệ nhân tạo | AI Developer |
+
 #### Tổng quan
 
 SEAL là nền tảng web vận hành trọn một cuộc thi hackathon sinh viên: đăng ký đội, vòng thi và đồng hồ, nộp bài, chấm theo rubric, kết quả và giải thưởng. Giám khảo có thể nhờ trợ lý AI đọc repository GitHub của đội và đề xuất đánh giá ban đầu, sau đó giám khảo tự xem lại.
