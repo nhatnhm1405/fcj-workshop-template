@@ -24,5 +24,5 @@ Nhật ký học tập, công việc dự án, bài viết và các buổi tham 
 | [Tuần 8]({{< relref "1-Worklog/1.8-Week8" >}}) | 02/11–08/11/2026 | Chuyên cần văn phòng và đăng Blog 1 |
 | [Tuần 9]({{< relref "1-Worklog/1.9-Week9" >}}) | 09/11–15/11/2026 |  |
 | [Tuần 10]({{< relref "1-Worklog/1.10-Week10" >}}) | 16/11–22/11/2026 | Chuyên cần văn phòng và đăng Blog 2 |
-| [Tuần 11]({{< relref "1-Worklog/1.11-Week11" >}}) | 23/11–29/11/2026 | Lên văn phòng ngày 25 và 27/11 |
+| [Tuần 11]({{< relref "1-Worklog/1.11-Week11" >}}) | 23/11–29/11/2026 | Hạ tầng AWS v3, tích hợp AI/demo và chuyên cần |
 | [Tuần 12]({{< relref "1-Worklog/1.12-Week12" >}}) | 30/11–06/12/2026 |  |

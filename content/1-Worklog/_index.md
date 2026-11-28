@@ -24,5 +24,5 @@ A weekly record of learning, project work, blog publications and office attendan
 | [Week 8]({{< relref "1-Worklog/1.8-Week8" >}}) | 2 Nov–8 Nov 2026 | Office attendance and Blog 1 publication |
 | [Week 9]({{< relref "1-Worklog/1.9-Week9" >}}) | 9 Nov–15 Nov 2026 |  |
 | [Week 10]({{< relref "1-Worklog/1.10-Week10" >}}) | 16 Nov–22 Nov 2026 | Office attendance and Blog 2 publication |
-| [Week 11]({{< relref "1-Worklog/1.11-Week11" >}}) | 23 Nov–29 Nov 2026 | Office attendance on 25 and 27 November |
+| [Week 11]({{< relref "1-Worklog/1.11-Week11" >}}) | 23 Nov–29 Nov 2026 | AWS v3 infrastructure, AI/demo integration and office attendance |
 | [Week 12]({{< relref "1-Worklog/1.12-Week12" >}}) | 30 Nov–6 Dec 2026 |  |

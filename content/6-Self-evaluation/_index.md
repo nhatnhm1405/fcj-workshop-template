@@ -1,39 +1,40 @@
 ---
 title: "Self-Assessment"
-date: 2024-01-01
+date: 2026-11-28
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+I am participating in the **Workforce Bootcamp - First Cloud AI Journey** program at **Amazon Web Services Vietnam Company Limited**, in **Class FCAJ - FPT - Season 4**, with an internship period from **14 September to 14 December 2026**. This self-assessment covers my learning and contributions as of **28 November 2026**.
 
-During my internship at **[Company/Organization Name]** from **[start date]** to **[end date]**, I had the opportunity to learn, practice, and apply the knowledge acquired in school to a real-world working environment.  
-I participated in **[briefly describe the main project or task]**, through which I improved my skills in **[list skills: programming, analysis, reporting, communication, etc.]**.  
+In **FCAJ Hackathon System (SEAL)**, I serve as **Tech Lead and Full Stack Developer**. My work includes defining scope, assigning tasks, coordinating frontend, backend and AI contributors, and integrating changes through GitHub. I also contributed AWS v3 infrastructure templates, release automation, OAuth/SES configuration and changes to the AI, demo, email and security flows.
 
-In terms of work ethic, I always strived to complete tasks well, complied with workplace regulations, and actively engaged with colleagues to improve work efficiency.
+From **24 to 27 November 2026**, **Nguyễn Lê Hữu Khánh** and I jointly refined and finalized the AWS architecture for the whole team. The admins approved the diagram on **27 November 2026**. This process helped me connect application requirements with infrastructure design and work with a teammate to agree on technical decisions. These contributions and milestones are recorded in the [Week 11 Worklog]({{< relref "1-Worklog/1.11-Week11" >}}).
 
-To objectively reflect on my internship period, I would like to evaluate myself based on the following criteria:
+Alongside the project, I published two personal blog posts about database bottlenecks behind an ALB and path-based routing to separate backend groups. The report also records **Blog 3 (Group blog)**, published by KT Trang as a team activity. Writing these posts helped me explain technical problems, discuss the limits of a solution and use supporting references. I attended the four sessions recorded under [Events Participated]({{< relref "4-EventParticipated" >}}) and have **12 recorded office sessions** in the [Worklog]({{< relref "1-Worklog" >}}).
+
+Through this work, I have developed my system analysis, teamwork and technical documentation skills. I still need to strengthen verification through actual execution results, progress management and the clarity of my technical explanations.
+
+### Self-Assessment Table
 
 | No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ✅    | ☐    | ☐       |
-| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ✅    | ☐    | ☐       |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ✅    | ☐    | ☐       |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐    | ☐    | ✅       |
-| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ☐    | ✅    | ☐       |
-| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐    | ✅    | ☐       |
-| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ✅    | ☐    | ☐       |
-| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅    | ☐    | ☐       |
-| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅    | ☐    | ☐       |
+| 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ☐ | ✅ | ☐ |
+| 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ✅ | ☐ | ☐ |
+| 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ☐ | ✅ | ☐ |
+| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ☐ | ☐ | ✅ |
+| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐ | ✅ | ☐ |
+| 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ✅ | ☐ | ☐ |
+| 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐ | ✅ | ☐ |
+| 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ☐ | ✅ | ☐ |
+| 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅ | ☐ | ☐ |
+| 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ✅ | ☐ | ☐ |
+| 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅ | ☐ | ☐ |
+| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅ | ☐ | ☐ |
 
-### Needs Improvement
+### Areas for Improvement
 
-* Strengthen discipline and strictly comply with the rules and regulations of the company or any organization  
-* Improve problem-solving thinking  
-* Enhance communication skills in both daily interactions and professional contexts, including handling situations effectively
+- **Technical verification:** Connect each significant change with suitable test scenarios, logs or workflow results, and distinguish integrated code from features that have been executed and verified.
+- **Progress management:** Break work into smaller tasks, identify dependencies across the frontend, backend, AI and infrastructure, and report issues affecting shared milestones early.
+- **Communication and documentation:** Explain service choices, data flows and tradeoffs in cost, security and operations concisely, and keep deployment instructions aligned with the code version.
