@@ -10,17 +10,17 @@ pre: " <b> 5. </b> "
 
 #### Overview
 
-**SEAL** is a web platform for running a student hackathon end to end: team registration, rounds and timers, submissions, judging with rubrics, results and awards. Judges can also ask an **AI assistant** to read a team's GitHub repository and propose a first evaluation, which the judge then reviews.
+SEAL is a web platform for running a student hackathon end to end: team registration, rounds and timers, submissions, judging with rubrics, results and awards. Judges can also ask an AI assistant to read a team's GitHub repository and propose a first evaluation, which the judge then reviews.
 
-This workshop rebuilds the production deployment of SEAL on AWS, step by step, using the **AWS CloudFormation** templates the team wrote. At the end you will have:
+This workshop rebuilds the production deployment of SEAL on AWS, step by step, using the AWS CloudFormation templates the team wrote. At the end you will have:
 
-- a React frontend on **Amazon S3** served through **Amazon CloudFront**, protected by **AWS WAF** and a custom domain in **Amazon Route 53** with **AWS Certificate Manager** certificates;
-- a Spring Boot API on **Amazon EC2** in an **Auto Scaling group** behind an **Application Load Balancer**, in private subnets of a dedicated **Amazon VPC**;
-- an **Amazon RDS for MySQL** database in isolated subnets;
-- an asynchronous AI pipeline: **Amazon SQS** queues with dead-letter queues and an **AWS Lambda** worker that calls the DeepSeek API;
-- transactional email through **Amazon SES**;
-- monitoring with **Amazon CloudWatch** alarms, **Amazon SNS** and **AWS Budgets**, auditing with **AWS CloudTrail**;
-- a CI/CD pipeline in **GitHub Actions** that pushes images to **Amazon ECR** and rolls them out with **AWS Systems Manager**, signed in through OIDC without long-lived keys.
+- a React frontend on Amazon S3 served through Amazon CloudFront, protected by AWS WAF and a custom domain in Amazon Route 53 with AWS Certificate Manager certificates;
+- a Spring Boot API on Amazon EC2 in an Auto Scaling group behind an Application Load Balancer, in private subnets of a dedicated Amazon VPC;
+- an Amazon RDS for MySQL database in isolated subnets;
+- an asynchronous AI pipeline: Amazon SQS queues with dead-letter queues and an AWS Lambda worker that calls the DeepSeek API;
+- transactional email through Amazon SES;
+- monitoring with Amazon CloudWatch alarms, Amazon SNS and AWS Budgets, auditing with AWS CloudTrail;
+- a CI/CD pipeline in GitHub Actions that pushes images to Amazon ECR and rolls them out with AWS Systems Manager, signed in through OIDC without long-lived keys.
 
 #### Content
 

@@ -10,17 +10,17 @@ pre: " <b> 5. </b> "
 
 #### Tổng quan
 
-**SEAL** là nền tảng web vận hành trọn một cuộc thi hackathon sinh viên: đăng ký đội, vòng thi và đồng hồ, nộp bài, chấm theo rubric, kết quả và giải thưởng. Giám khảo có thể nhờ **trợ lý AI** đọc repository GitHub của đội và đề xuất đánh giá ban đầu, sau đó giám khảo tự xem lại.
+SEAL là nền tảng web vận hành trọn một cuộc thi hackathon sinh viên: đăng ký đội, vòng thi và đồng hồ, nộp bài, chấm theo rubric, kết quả và giải thưởng. Giám khảo có thể nhờ trợ lý AI đọc repository GitHub của đội và đề xuất đánh giá ban đầu, sau đó giám khảo tự xem lại.
 
-Workshop này dựng lại môi trường production của SEAL trên AWS từng bước, bằng các template **AWS CloudFormation** do nhóm viết. Kết thúc workshop, bạn có:
+Workshop này dựng lại môi trường production của SEAL trên AWS từng bước, bằng các template AWS CloudFormation do nhóm viết. Kết thúc workshop, bạn có:
 
-- frontend React trên **Amazon S3**, phân phối qua **Amazon CloudFront**, bảo vệ bằng **AWS WAF**, tên miền riêng trên **Amazon Route 53** và chứng chỉ **AWS Certificate Manager**;
-- API Spring Boot trên **Amazon EC2** trong **Auto Scaling group**, sau **Application Load Balancer**, nằm trong private subnet của một **Amazon VPC** riêng;
-- database **Amazon RDS for MySQL** trong subnet cô lập;
-- luồng AI bất đồng bộ: hàng đợi **Amazon SQS** có dead-letter queue và **AWS Lambda** worker gọi DeepSeek API;
-- email giao dịch qua **Amazon SES**;
-- giám sát bằng alarm **Amazon CloudWatch**, **Amazon SNS**, **AWS Budgets** và ghi vết bằng **AWS CloudTrail**;
-- CI/CD bằng **GitHub Actions**: đẩy image lên **Amazon ECR**, triển khai bằng **AWS Systems Manager**, đăng nhập AWS qua OIDC, không dùng access key dài hạn.
+- frontend React trên Amazon S3, phân phối qua Amazon CloudFront, bảo vệ bằng AWS WAF, tên miền riêng trên Amazon Route 53 và chứng chỉ AWS Certificate Manager;
+- API Spring Boot trên Amazon EC2 trong Auto Scaling group, sau Application Load Balancer, nằm trong private subnet của một Amazon VPC riêng;
+- database Amazon RDS for MySQL trong subnet cô lập;
+- luồng AI bất đồng bộ: hàng đợi Amazon SQS có dead-letter queue và AWS Lambda worker gọi DeepSeek API;
+- email giao dịch qua Amazon SES;
+- giám sát bằng alarm Amazon CloudWatch, Amazon SNS, AWS Budgets và ghi vết bằng AWS CloudTrail;
+- CI/CD bằng GitHub Actions: đẩy image lên Amazon ECR, triển khai bằng AWS Systems Manager, đăng nhập AWS qua OIDC, không dùng access key dài hạn.
 
 #### Nội dung
 
