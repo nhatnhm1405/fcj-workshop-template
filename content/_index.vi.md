@@ -9,6 +9,8 @@ chapter: false
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Nguyễn Huỳnh Minh Nhật
 
+&emsp; **MSSV:** SE200024
+
 &emsp; **Số điện thoại:** 0777837006
 
 &emsp; **Email:** nghminhnhat2006@gmail.com
