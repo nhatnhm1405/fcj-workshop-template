@@ -1,5 +1,5 @@
 ---
-title: "SEAL Hackathon Platform on AWS Proposal"
+title: "SEAL Hackathon Management System on AWS"
 date: 2026-11-27
 menuTitle: "Proposal"
 weight: 2
@@ -19,9 +19,9 @@ pre: " <b> 2. </b> "
 | Trần Vương Quân | SE200931 | Software Engineering | Backend Developer |
 | Triệu Minh Quân | SE204710 | Artificial Intelligence | AI Developer |
 
-This proposal describes the target architecture, acceptance criteria and cost estimates for SEAL/FCAJ Hackathon. Success criteria and expected outcomes are project targets; deployment and test evidence are documented in the Workshop.
+This proposal describes the target architecture, acceptance criteria and cost estimates for SEAL Hackathon Management System on AWS. Success criteria and expected outcomes are project targets; deployment and test evidence are documented in the Workshop.
 
-## SEAL Hackathon Platform on AWS
+## SEAL Hackathon Management System on AWS
 ### A Multi-AZ Web Platform with an AI Judge Assistant for the FCAJ Hackathon
 
 #### 1. Executive Summary
@@ -114,12 +114,22 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 #### Why These Services
 | Decision | Chosen | Alternatives considered | Reason |
 |---|---|---|---|
-| API compute | EC2 Auto Scaling + ALB | Single EC2, ECS Fargate, Elastic Beanstalk | Keeps the existing Docker image and Spring Boot stack the team already runs; adds self-healing and multi-AZ. Fargate is a later option once the team is comfortable with ECS. |
+| API compute | EC2 Auto Scaling + ALB | Single EC2, Amazon ECS, Elastic Beanstalk | Retains Docker/Spring Boot and the current deployment flow. Following admin feedback, the team wants to move toward ECS to reduce custom container operations; see the direction below. |
 | AI worker | AWS Lambda triggered by SQS | Worker on EC2, local GPU machine | AI jobs are bursty and only happen in judging rounds; Lambda costs nothing when idle and scales with the queue. |
 | Decoupling | Amazon SQS + DLQ | Direct HTTP call from API to worker | Model calls take seconds to minutes; the queue keeps web requests fast and keeps failed jobs for replay. |
-| Database | RDS for MySQL | MySQL on EC2, Aurora Serverless | Same engine as the current schema; managed backups and Multi-AZ only when needed; lower minimum cost than Aurora for this load. |
+| Database | RDS for MySQL | DynamoDB (NoSQL), MySQL on EC2, Aurora Serverless | Seasons, events, tracks, rounds, multiple roles and assignment-scoped submission queries fit the existing relational model. Retains MySQL/JPA, joins, foreign keys, uniqueness and transactions, with managed backups and Multi-AZ support. |
 | Frontend hosting | S3 + CloudFront (OAC) | Amplify Hosting, container on EC2 | Static SPA, low cost, global caching, and one HTTPS entry point shared with the API. |
 | AI model | DeepSeek API | Amazon Bedrock, self-hosted model | Low token price and already supported by the worker code (Gemini as fallback). Bedrock is the option if AI traffic must stay inside AWS. |
+
+##### RDS matches SEAL's business constraints
+
+A user can be both an internal judge and a mentor, while judging assignments still depend on the event, track and round. Submission also depends on team approval, team-leader membership, round state, the timer and the deadline. Queries join multiple tables to restrict judges to their assigned submissions. These requirements are the main reason to choose RDS for MySQL, alongside compatibility with the existing schema and backend. Concrete examples and source links appear in [Workshop: database choice]({{< relref "5-Workshop/5.3-Architecture" >}}#database-choice).
+
+DynamoDB supports transactions and flexible modeling; adopting it would require redesigned access patterns, keys/indexes and denormalized update consistency in place of the current joins. The team prioritizes the relational model's fit for this workload. See [DynamoDB relational modeling guidance](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-relational-modeling.html).
+
+##### Current EC2 deployment and the ECS direction after feedback
+
+The Workshop currently deploys the API on EC2 + ALB + Auto Scaling. Following feedback from the admins, the team wants to move toward **Amazon ECS** to reduce custom container lifecycle scripts. ECS offers different infrastructure options; the team will consider **AWS Fargate** to reduce host management further. This is a future direction and has not been migrated. See [Workshop: ECS direction]({{< relref "5-Workshop/5.5-Compute-Origin" >}}#ecs-direction) and [ECS infrastructure options](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html).
 
 #### Well-Architected Alignment
 | Pillar | How the design addresses it |

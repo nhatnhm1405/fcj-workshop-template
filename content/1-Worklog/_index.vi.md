@@ -21,8 +21,8 @@ Nhật ký học tập, công việc dự án, bài viết và các buổi tham 
 | [Tuần 5]({{< relref "1-Worklog/1.5-Week5" >}}) | 12/10–18/10/2026 | Khởi động dự án và nền tảng bảo mật AWS |
 | [Tuần 6]({{< relref "1-Worklog/1.6-Week6" >}}) | 19/10–25/10/2026 | Định hướng proposal và điều phối dự án |
 | [Tuần 7]({{< relref "1-Worklog/1.7-Week7" >}}) | 26/10–01/11/2026 | Kế hoạch triển khai và chuyên cần văn phòng |
-| [Tuần 8]({{< relref "1-Worklog/1.8-Week8" >}}) | 02/11–08/11/2026 | Chuyên cần văn phòng và đăng Blog 1 |
-| [Tuần 9]({{< relref "1-Worklog/1.9-Week9" >}}) | 09/11–15/11/2026 |  |
-| [Tuần 10]({{< relref "1-Worklog/1.10-Week10" >}}) | 16/11–22/11/2026 | Chuyên cần văn phòng và đăng Blog 2 |
+| [Tuần 8]({{< relref "1-Worklog/1.8-Week8" >}}) | 02/11–08/11/2026 | Chuẩn bị kịch bản demo, chuyên cần và đăng Blog 1 |
+| [Tuần 9]({{< relref "1-Worklog/1.9-Week9" >}}) | 09/11–15/11/2026 | Dữ liệu demo, luồng frontend–backend và kịch bản AI |
+| [Tuần 10]({{< relref "1-Worklog/1.10-Week10" >}}) | 16/11–22/11/2026 | Chạy thử demo, chuẩn bị trình bày AWS và đăng Blog 2 |
 | [Tuần 11]({{< relref "1-Worklog/1.11-Week11" >}}) | 23/11–29/11/2026 | Hạ tầng AWS v3, tích hợp AI/demo và chuyên cần |
 | [Tuần 12]({{< relref "1-Worklog/1.12-Week12" >}}) | 30/11–06/12/2026 |  |

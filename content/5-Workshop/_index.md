@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Deploying SEAL, a hackathon judging platform, on AWS
+# Deploying whole SEAL Hackathon Management System on AWS
 
 #### Overview
 

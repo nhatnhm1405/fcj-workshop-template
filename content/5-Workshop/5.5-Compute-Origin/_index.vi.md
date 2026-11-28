@@ -8,6 +8,14 @@ pre: " <b> 5.5. </b> "
 
 Stack `fcaj-v3-runtime` chứa mọi thứ tính tiền theo giờ: NAT gateway, Application Load Balancer và Auto Scaling group các máy API. Stack này không chứa dữ liệu, nên có thể xóa sau mỗi buổi và triển khai lại sau ([5.13](../5.13-cleanup/)).
 
+#### Định hướng ECS theo feedback của admin {#ecs-direction}
+
+Bản triển khai hiện tại dùng **EC2 + ALB + Auto Scaling**, với Docker và Spring Boot. [Template runtime](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) cài Docker/nginx và cấu hình máy; [script release](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) điều phối triển khai qua SSM. Những bước này đã được tự động hóa bằng template/script, nhưng nhóm vẫn phải tự duy trì bootstrap, cấu hình host và logic triển khai.
+
+Theo feedback từ các anh chị admin, nhóm muốn phát triển sang **Amazon ECS** để quản lý ứng dụng theo task definition và service, giảm phần script vận hành container tự viết. [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) duy trì số task mong muốn và thay task bị dừng hoặc lỗi. Nếu chọn **Fargate**, AWS quản lý hạ tầng chạy container; nếu chạy ECS trên EC2, nhóm vẫn quản trị các máy EC2. Xem [phân chia trách nhiệm ECS/Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
+
+Đây là **hướng cải tiến sau feedback**, chưa phải kết quả chuyển đổi đã hoàn thành. Nhóm còn cần đánh giá chi phí và cấu hình task, IAM, mạng, secret, health check, cân bằng tải và pipeline trước khi thay phương án hiện tại.
+
 #### Bước 1. Triển khai stack runtime
 
 Đọc origin secret vào biến, không in ra màn hình:

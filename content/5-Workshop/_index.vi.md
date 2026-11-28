@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Triển khai SEAL, nền tảng chấm thi hackathon, trên AWS
+# Triển khai toàn bộ SEAL Hackathon Management System trên AWS
 
 #### Tổng quan
 

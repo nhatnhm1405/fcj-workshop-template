@@ -8,6 +8,14 @@ pre: " <b> 5.5. </b> "
 
 The `fcaj-v3-runtime` stack holds everything billed by the hour: the NAT gateway, the Application Load Balancer and the Auto Scaling group of API instances. Because it holds no data, you can delete it after a session and deploy it again later ([5.13](../5.13-cleanup/)).
 
+#### ECS direction following admin feedback {#ecs-direction}
+
+The current deployment uses **EC2 + ALB + Auto Scaling** with Docker and Spring Boot. The [runtime template](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/infra/v3/runtime.yaml#L143-L221) installs Docker/nginx and configures the hosts; the [release script](https://github.com/nhatnhm1405/fcaj-hackathon-system/blob/c0f469ac65067a20e9e0d8a76e5eaf65a2024ed4/.github/scripts/release-v3-backend.sh) coordinates deployment through SSM. Templates and scripts automate these steps, but the team still maintains host bootstrap, configuration and deployment logic.
+
+Following feedback from the admins, the team wants to move toward **Amazon ECS**, using task definitions and services to reduce custom container operations scripts. An [ECS service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html) maintains the desired task count and replaces stopped or failed tasks. With **Fargate**, AWS manages the infrastructure running the containers; with ECS on EC2, the team still manages its EC2 hosts. See the [ECS/Fargate responsibility model](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html).
+
+This is an **improvement direction after feedback**, not a completed migration. The team still needs to assess cost and configure tasks, IAM, networking, secrets, health checks, load balancing and the pipeline before replacing the current approach.
+
 #### Step 1. Deploy the runtime stack
 
 Read the origin secret into a variable without printing it:

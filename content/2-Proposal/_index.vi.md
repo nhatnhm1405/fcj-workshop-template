@@ -1,5 +1,5 @@
 ---
-title: "Đề xuất SEAL Hackathon Platform trên AWS"
+title: "SEAL Hackathon Management System on AWS"
 date: 2026-11-27
 menuTitle: "Proposal"
 weight: 2
@@ -19,9 +19,9 @@ pre: " <b> 2. </b> "
 | Trần Vương Quân | SE200931 | Kỹ thuật Phần mềm | Backend Developer |
 | Triệu Minh Quân | SE204710 | Trí tuệ nhân tạo | AI Developer |
 
-Bản đề xuất mô tả kiến trúc mục tiêu, tiêu chí nghiệm thu và dự toán cho SEAL/FCAJ Hackathon. Các tiêu chí và kết quả kỳ vọng là mục tiêu của dự án; minh chứng triển khai và kiểm thử được trình bày trong Workshop.
+Bản đề xuất mô tả kiến trúc mục tiêu, tiêu chí nghiệm thu và dự toán cho SEAL Hackathon Management System on AWS. Các tiêu chí và kết quả kỳ vọng là mục tiêu của dự án; minh chứng triển khai và kiểm thử được trình bày trong Workshop.
 
-## SEAL Hackathon Platform trên AWS
+## SEAL Hackathon Management System on AWS
 ### Nền tảng web Multi-AZ tích hợp trợ lý AI chấm thi cho FCAJ Hackathon
 
 #### 1. Tóm tắt điều hành
@@ -114,12 +114,22 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 #### Lý do lựa chọn dịch vụ
 | Quyết định | Lựa chọn | Phương án đã cân nhắc | Lý do |
 |---|---|---|---|
-| Compute cho API | EC2 Auto Scaling + ALB | Một EC2, ECS Fargate, Elastic Beanstalk | Giữ nguyên Docker image và stack Spring Boot nhóm đang chạy; bổ sung khả năng tự phục hồi và multi-AZ. Fargate là hướng sau khi nhóm đã quen ECS. |
+| Compute cho API | EC2 Auto Scaling + ALB | Một EC2, Amazon ECS, Elastic Beanstalk | Giữ Docker/Spring Boot và quy trình triển khai hiện tại. Theo feedback của các admin, nhóm muốn phát triển sang ECS để giảm phần tự duy trì việc vận hành container; xem định hướng bên dưới. |
 | AI worker | AWS Lambda kích hoạt bởi SQS | Worker trên EC2, máy GPU cục bộ | AI job chỉ phát sinh theo đợt trong vòng chấm; Lambda không tốn phí khi không chạy và tự mở rộng theo hàng đợi. |
 | Tách rời xử lý | Amazon SQS + DLQ | API gọi HTTP trực tiếp tới worker | Lời gọi model mất vài giây đến vài phút; hàng đợi giữ request web nhanh và giữ lại job lỗi để chạy lại. |
-| Database | RDS for MySQL | MySQL trên EC2, Aurora Serverless | Cùng engine với schema hiện tại; backup được quản lý và Multi-AZ chỉ bật khi cần; chi phí tối thiểu thấp hơn Aurora với tải này. |
+| Database | RDS for MySQL | DynamoDB (NoSQL), MySQL trên EC2, Aurora Serverless | Quan hệ mùa thi–sự kiện–track–vòng, vai trò nhiều-nhiều và truy vấn bài nộp theo phân công cần mô hình quan hệ rõ ràng. Giữ MySQL/JPA, JOIN, khóa ngoại, unique và transaction; RDS quản lý backup và hỗ trợ Multi-AZ. |
 | Hosting frontend | S3 + CloudFront (OAC) | Amplify Hosting, container trên EC2 | SPA tĩnh, chi phí thấp, cache toàn cầu và dùng chung một điểm vào HTTPS với API. |
 | Model AI | DeepSeek API | Amazon Bedrock, tự host model | Giá token thấp và worker đã hỗ trợ sẵn (Gemini làm dự phòng). Bedrock là phương án khi cần giữ lưu lượng AI bên trong AWS. |
+
+##### RDS phù hợp với các ràng buộc của SEAL
+
+Một user có thể đồng thời là giám khảo nội bộ và mentor, nhưng phân công chấm vẫn phải đúng sự kiện, track và vòng. Việc nộp bài còn phụ thuộc đội đã duyệt, vai trò trưởng nhóm, trạng thái vòng, đồng hồ và hạn nộp. Truy vấn lấy bài cho giám khảo nối nhiều bảng để giới hạn đúng phạm vi phân công. Đây là lý do chính để chọn RDS for MySQL, bên cạnh khả năng giữ schema và backend hiện có. Ví dụ và liên kết mã nguồn được trình bày tại [Workshop: lựa chọn database]({{< relref "5-Workshop/5.3-Architecture" >}}#database-choice).
+
+DynamoDB có transaction và mô hình dữ liệu linh hoạt; dùng dịch vụ này sẽ cần thiết kế lại access pattern, key/index và cách đồng bộ dữ liệu phi chuẩn hóa thay cho các JOIN hiện tại. Nhóm ưu tiên sự phù hợp của mô hình quan hệ với workload này. Xem [hướng dẫn mô hình quan hệ của DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-relational-modeling.html).
+
+##### EC2 hiện tại và định hướng ECS theo feedback
+
+Workshop hiện triển khai API trên EC2 + ALB + Auto Scaling. Theo góp ý của các anh chị admin, nhóm muốn chuyển sang **Amazon ECS** để giảm việc tự duy trì script quản lý vòng đời container. ECS có các lựa chọn hạ tầng chạy task khác nhau; nhóm sẽ cân nhắc **AWS Fargate** nếu muốn giảm thêm việc quản trị host. Đây là hướng phát triển, chưa phải hạng mục đã chuyển đổi. Chi tiết được nêu tại [Workshop: định hướng ECS]({{< relref "5-Workshop/5.5-Compute-Origin" >}}#ecs-direction); tham khảo [các lựa chọn hạ tầng ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html).
 
 #### Đối chiếu AWS Well-Architected
 | Trụ cột | Cách thiết kế đáp ứng |
