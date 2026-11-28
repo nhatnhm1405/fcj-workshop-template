@@ -23,18 +23,20 @@ Through this work, I have developed my system analysis, teamwork and technical d
 | 1   | **Professional knowledge & skills** | Understanding of the field, applying knowledge in practice, proficiency with tools, work quality | ☐ | ✅ | ☐ |
 | 2   | **Ability to learn**                | Ability to absorb new knowledge and learn quickly                                                | ✅ | ☐ | ☐ |
 | 3   | **Proactiveness**                   | Taking initiative, seeking out tasks without waiting for instructions                            | ☐ | ✅ | ☐ |
-| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ☐ | ☐ | ✅ |
-| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐ | ✅ | ☐ |
+| 4   | **Sense of responsibility**         | Completing tasks on time and ensuring quality                                                    | ☐ | ✅ | ☐ |
+| 5   | **Discipline**                      | Adhering to schedules, rules, and work processes                                                 | ☐ | ☐ | ✅ |
 | 6   | **Progressive mindset**             | Willingness to receive feedback and improve oneself                                              | ✅ | ☐ | ☐ |
 | 7   | **Communication**                   | Presenting ideas and reporting work clearly                                                      | ☐ | ✅ | ☐ |
 | 8   | **Teamwork**                        | Working effectively with colleagues and participating in teams                                   | ☐ | ✅ | ☐ |
 | 9   | **Professional conduct**            | Respecting colleagues, partners, and the work environment                                        | ✅ | ☐ | ☐ |
 | 10  | **Problem-solving skills**          | Identifying problems, proposing solutions, and showing creativity                                | ✅ | ☐ | ☐ |
 | 11  | **Contribution to project/team**    | Work effectiveness, innovative ideas, recognition from the team                                  | ✅ | ☐ | ☐ |
-| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ✅ | ☐ | ☐ |
+| 12  | **Overall**                         | General evaluation of the entire internship period                                               | ☐ | ✅ | ☐ |
 
 ### Areas for Improvement
 
+- **Personal discipline is my main priority for improvement:** I need to maintain a consistent work schedule, follow agreed working hours and deadlines, track progress proactively and provide regular updates. When a deadline is at risk, I should communicate early and adjust the plan promptly.
+- **Delegation and team inclusion:** I need to delegate tasks to teammates more regularly, clarify responsibilities and follow up on progress, while actively connecting the whole team so that no member is left out of task assignments, information sharing or collaboration.
 - **Technical verification:** Connect each significant change with suitable test scenarios, logs or workflow results, and distinguish integrated code from features that have been executed and verified.
 - **Progress management:** Break work into smaller tasks, identify dependencies across the frontend, backend, AI and infrastructure, and report issues affecting shared milestones early.
 - **Communication and documentation:** Explain service choices, data flows and tradeoffs in cost, security and operations concisely, and keep deployment instructions aligned with the code version.
