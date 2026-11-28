@@ -37,9 +37,7 @@ CloudTrail ghi mọi lời gọi API ở mọi region vào bucket ứng dụng, 
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-audit --template-file infra/v3/audit.yaml
 ```
 
-{{% notice info %}}
-Trang **Alarms** còn hiện hai alarm `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` mà AWS tự tạo khi gắn policy target tracking CPU 60 % cho Auto Scaling group: **AlarmHigh** (CPU cao, cần thêm máy) và **AlarmLow** (CPU dưới 42 %, muốn bớt máy). Khi hệ thống ít tải, **AlarmLow nằm ở trạng thái ALARM gần như suốt ngày; đây là bình thường**, không phải sự cố, và cũng không bớt được máy vì `MinSize` là 2 ([5.5](../5.5-compute-origin/)). Hành động của hai alarm này là gọi scaling policy `ScaleOnCpu`, không gửi email qua SNS. Không xóa hay sửa chúng bằng tay, vì Auto Scaling sẽ tự quản lý. Gõ `fcaj-v3` vào ô lọc không ẩn được chúng, vì tên của chúng cũng chứa chuỗi đó, nên danh sách hiện 9 alarm: 7 alarm ở trên cộng hai alarm này.
-{{% /notice %}}
+**Lưu ý:** Trang **Alarms** còn hiện hai alarm `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` mà AWS tự tạo khi gắn policy target tracking CPU 60 % cho Auto Scaling group: **AlarmHigh** (CPU cao, cần thêm máy) và **AlarmLow** (CPU dưới 42 %, muốn bớt máy). Khi hệ thống ít tải, **AlarmLow nằm ở trạng thái ALARM gần như suốt ngày; đây là bình thường**, không phải sự cố, và cũng không bớt được máy vì `MinSize` là 2 ([5.5](../5.5-compute-origin/)). Hành động của hai alarm này là gọi scaling policy `ScaleOnCpu`, không gửi email qua SNS. Không xóa hay sửa chúng bằng tay, vì Auto Scaling sẽ tự quản lý. Gõ `fcaj-v3` vào ô lọc không ẩn được chúng, vì tên của chúng cũng chứa chuỗi đó, nên danh sách hiện 9 alarm: 7 alarm ở trên cộng hai alarm này.
 
 ![Danh sách alarm CloudWatch](/images/5-Workshop/5.10-Testing-Validation/alarms-ok.png)
 

@@ -36,9 +36,7 @@ Mỗi bài lab triển khai một stack CloudFormation, theo đúng thứ tự n
 4. `fcaj-v3-ai-worker`: Lambda AI worker ([5.7](../5.7-ai-worker/)).
 5. `fcaj-v3-ses`, `fcaj-v3-cicd`, `fcaj-v3-monitoring`, `fcaj-v3-audit` ([5.8](../5.8-email-ses/), [5.9](../5.9-cicd/), [5.10](../5.10-testing-validation/)).
 
-{{% notice info %}}
-Mọi template nằm trong repository của nhóm, thư mục `infra/cloudformation/` và `infra/v3/`. Account ID, hosted zone ID, secret, instance ID được thay bằng placeholder (`<ACCOUNT_ID>`, `<ZONE_ID>`, `<DOMAIN>`…). Hãy thay bằng giá trị của bạn và không bao giờ commit secret thật.
-{{% /notice %}}
+**Lưu ý:** Mọi template nằm trong repository của nhóm, thư mục `infra/cloudformation/` và `infra/v3/`. Account ID, hosted zone ID, secret, instance ID được thay bằng placeholder (`<ACCOUNT_ID>`, `<ZONE_ID>`, `<DOMAIN>`…). Hãy thay bằng giá trị của bạn và không bao giờ commit secret thật.
 
 **Thời gian ước tính:** 3–4 giờ (phần lớn là chờ RDS, chứng chỉ và CloudFront).
 

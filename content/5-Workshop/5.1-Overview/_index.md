@@ -36,9 +36,7 @@ Each lab deploys one CloudFormation stack, in the same order the team used for p
 4. `fcaj-v3-ai-worker`: Lambda AI worker ([5.7](../5.7-ai-worker/)).
 5. `fcaj-v3-ses`, `fcaj-v3-cicd`, `fcaj-v3-monitoring`, `fcaj-v3-audit` ([5.8](../5.8-email-ses/), [5.9](../5.9-cicd/), [5.10](../5.10-testing-validation/)).
 
-{{% notice info %}}
-All templates live in the team repository under `infra/cloudformation/` and `infra/v3/`. Values such as the account ID, hosted zone ID, secrets and instance IDs are written as placeholders (`<ACCOUNT_ID>`, `<ZONE_ID>`, `<DOMAIN>`…). Replace them with your own values and never commit real secrets.
-{{% /notice %}}
+**Notes:** All templates live in the team repository under `infra/cloudformation/` and `infra/v3/`. Values such as the account ID, hosted zone ID, secrets and instance IDs are written as placeholders (`<ACCOUNT_ID>`, `<ZONE_ID>`, `<DOMAIN>`…). Replace them with your own values and never commit real secrets.
 
 **Estimated time:** 3–4 hours (most of it waiting for RDS, certificates and CloudFront).
 

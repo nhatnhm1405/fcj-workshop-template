@@ -77,6 +77,4 @@ graph LR
 - *Chưa có lifecycle policy, nên image cũ vẫn còn (31 image trong repository). Thêm một policy giữ lại vài image `v3-` gần nhất là cải tiến rẻ.*
 - *URI và ARN của repository (có account ID) đã được che.*
 
-{{% notice note %}}
-Pipeline không thay đổi schema database và không triển khai Lambda worker: cả hai là bước có chủ đích, cần review ([5.5](../5.5-compute-origin/), [5.7](../5.7-ai-worker/)).
-{{% /notice %}}
+**Lưu ý:** Pipeline không thay đổi schema database và không triển khai Lambda worker: cả hai là bước có chủ đích, cần review ([5.5](../5.5-compute-origin/), [5.7](../5.7-ai-worker/)).

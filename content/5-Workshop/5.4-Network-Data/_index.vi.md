@@ -91,9 +91,7 @@ Mất khoảng 10–20 phút. Template tạo:
 - IAM role và instance profile cho các máy API.
 - Chứng chỉ ACM cho `origin.<DOMAIN>`, xác thực bằng DNS trong hosted zone.
 
-{{% notice tip %}}
-Nếu stack chờ lâu ở `RegionalCertificate`, nghĩa là name server ở nhà đăng ký chưa phải của Route 53. Sửa lại bước 1, chứng chỉ sẽ tự xác thực.
-{{% /notice %}}
+**Lưu ý:** Nếu stack chờ lâu ở `RegionalCertificate`, nghĩa là name server ở nhà đăng ký chưa phải của Route 53. Sửa lại bước 1, chứng chỉ sẽ tự xác thực.
 
 Xem output; bạn sẽ cần `DatabaseAddress`, `WebBucketDomain` và `MasterSecretArn`:
 
@@ -132,6 +130,4 @@ Script của nhóm tự sinh mật khẩu database và origin secret, không in 
 
 Giá trị release lấy từ lần build image đầu tiên. Build và đẩy image như bước 1 của [5.9](../5.9-cicd/), hoặc để pipeline làm sau khi đã có stack.
 
-{{% notice warning %}}
-Không dán các giá trị này vào chat, ticket hay Git. Ứng dụng dùng login riêng (`fcaj_v3_runtime`, `fcaj_v3_migration`), không dùng master user của RDS vì AWS tự xoay mật khẩu của user đó.
-{{% /notice %}}
+**Lưu ý:** Không dán các giá trị này vào chat, ticket hay Git. Ứng dụng dùng login riêng (`fcaj_v3_runtime`, `fcaj_v3_migration`), không dùng master user của RDS vì AWS tự xoay mật khẩu của user đó.

@@ -52,9 +52,7 @@ CloudFront takes 5–15 minutes. The template creates:
 | `/oauth2/authorization/*`, `/login/oauth2/*` | api | CachingDisabled | OAuth start and callback |
 | `/uploads/*` | api | CachingDisabled | GET and HEAD only |
 
-{{% notice note %}}
-Do not route `/oauth2/*` or `/login/*` as a whole: the React app owns `/oauth2/redirect` and `/login`. Also, the classic "403/404 → index.html" custom error page would turn every API error into an HTML 200 page; the CloudFront Function applies to the S3 behavior only, so API errors stay JSON.
-{{% /notice %}}
+**Notes:** Do not route `/oauth2/*` or `/login/*` as a whole: the React app owns `/oauth2/redirect` and `/login`. Also, the classic "403/404 → index.html" custom error page would turn every API error into an HTML 200 page; the CloudFront Function applies to the S3 behavior only, so API errors stay JSON.
 
 **AWS WAF web ACL `fcaj-v3`**
 

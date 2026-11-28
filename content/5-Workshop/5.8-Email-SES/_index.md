@@ -49,6 +49,4 @@ After the backend is configured with the sender address, the application sends i
 
 *The **Account approved** e-mail from `no-reply@<DOMAIN>`, sent by the backend through SES when a coordinator approves a registration. It lands in the **Inbox**, not in spam, because DKIM, SPF (custom MAIL FROM) and DMARC are aligned with the domain. The account is still in the SES sandbox, so this works only because the recipient address was verified first.*
 
-{{% notice warning %}}
-A new SES account is in the **sandbox**: it only sends to verified addresses, 200 messages per day. The team kept the sandbox during the workshop because the restored database contains real student addresses. Request production access only after the data has been cleaned and the sender address is configured in the backend.
-{{% /notice %}}
+**Notes:** A new SES account is in the **sandbox**: it only sends to verified addresses, 200 messages per day. The team kept the sandbox during the workshop because the restored database contains real student addresses. Request production access only after the data has been cleaned and the sender address is configured in the backend.

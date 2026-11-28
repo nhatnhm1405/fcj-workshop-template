@@ -29,6 +29,4 @@ Video đi qua một cuộc thi hackathon từ đầu đến cuối, theo góc nh
 
 Phần hạ tầng AWS phía sau từng thao tác được trình bày ở các mục [5.3](../5.3-architecture/)–[5.10](../5.10-testing-validation/).
 
-{{% notice note %}}
-Tài khoản demo dùng địa chỉ thuộc tên miền dành riêng `.invalid` và không có mật khẩu, nên không ai đăng nhập được và không email nào tới người thật. Thông tin đăng nhập thử nghiệm thật không bao giờ được đăng trên trang này.
-{{% /notice %}}
+**Lưu ý:** Tài khoản demo dùng địa chỉ thuộc tên miền dành riêng `.invalid` và không có mật khẩu, nên không ai đăng nhập được và không email nào tới người thật. Thông tin đăng nhập thử nghiệm thật không bao giờ được đăng trên trang này.

@@ -34,9 +34,7 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-ai-worker
 
 Role của Lambda chỉ có đúng quyền worker cần: đọc `poc/inputs/*`, `poc/rubrics/*`, `poc/results/*`, ghi `poc/results/*`, nhận message từ hàng đợi jobs, gửi vào hàng đợi results, đọc đúng một tham số DeepSeek, ghi log group riêng (giữ 14 ngày).
 
-{{% notice tip %}}
-`TriggerEnabled=false` tạm dừng xử lý mà không mất job: message nằm chờ trong hàng đợi tới khi bật lại trigger.
-{{% /notice %}}
+**Lưu ý:** `TriggerEnabled=false` tạm dừng xử lý mà không mất job: message nằm chờ trong hàng đợi tới khi bật lại trigger.
 
 ![Tổng quan Lambda fcaj-v3-ai-worker](/images/5-Workshop/5.7-AI-Worker/lambda-overview.png)
 
@@ -85,9 +83,7 @@ sudo bash ai-smoke.sh off
 
 *Ở **Per-criteria notes**, AI đưa một nhận xét cho mỗi tiêu chí trong rubric kèm điểm tham khảo (`[Tham khảo: 8.0/10.0]`). Đây chỉ là gợi ý: không có điểm nào được điền vào form, giám khảo vẫn tự nhập và nộp điểm. Tiêu chí **Presentation** được ghi *giám khảo chấm trực tiếp*, vì phụ thuộc phần thuyết trình mà AI không thấy được. Dòng cuối nhắc lại trợ lý không chấm hay thay đổi điểm chính thức.*
 
-{{% notice note %}}
-Dòng cuối vẫn ghi "Mock assistance for integration testing only": backend gắn cố định câu này vào mọi kết quả, kể cả kết quả thật từ DeepSeek. Đây là nhãn còn sót từ giai đoạn thử nghiệm và cần đổi sang nhãn dành cho production.
-{{% /notice %}}
+**Lưu ý:** Dòng cuối vẫn ghi "Mock assistance for integration testing only": backend gắn cố định câu này vào mọi kết quả, kể cả kết quả thật từ DeepSeek. Đây là nhãn còn sót từ giai đoạn thử nghiệm và cần đổi sang nhãn dành cho production.
 
 ![Log stream CloudWatch của Lambda worker](/images/5-Workshop/5.7-AI-Worker/lambda-log.png)
 

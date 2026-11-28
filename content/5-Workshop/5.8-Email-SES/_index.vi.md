@@ -49,6 +49,4 @@ Khi backend đã được cấu hình địa chỉ gửi, ứng dụng tự gử
 
 *Email **Account approved** từ `no-reply@<DOMAIN>`, do backend gửi qua SES khi điều phối viên duyệt một đăng ký. Thư vào **Hộp thư đến**, không rơi vào spam, vì DKIM, SPF (custom MAIL FROM) và DMARC đều khớp với tên miền. Account vẫn ở SES sandbox, nên thư chỉ gửi được vì địa chỉ người nhận đã được xác minh trước.*
 
-{{% notice warning %}}
-Account SES mới nằm trong **sandbox**: chỉ gửi tới địa chỉ đã xác minh, 200 thư mỗi ngày. Nhóm giữ sandbox trong suốt workshop vì database khôi phục có địa chỉ email thật của sinh viên. Chỉ xin production access sau khi đã làm sạch dữ liệu và cấu hình địa chỉ gửi trong backend.
-{{% /notice %}}
+**Lưu ý:** Account SES mới nằm trong **sandbox**: chỉ gửi tới địa chỉ đã xác minh, 200 thư mỗi ngày. Nhóm giữ sandbox trong suốt workshop vì database khôi phục có địa chỉ email thật của sinh viên. Chỉ xin production access sau khi đã làm sạch dữ liệu và cấu hình địa chỉ gửi trong backend.

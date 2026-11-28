@@ -77,6 +77,4 @@ graph LR
 - *There is no lifecycle policy yet, so old images stay (31 in the repository). Adding one that keeps the last few `v3-` images is a cheap improvement.*
 - *The repository URI and ARN (which contain the account ID) are masked.*
 
-{{% notice note %}}
-The pipeline does not change the database schema and does not deploy the Lambda worker: both are deliberate, reviewed steps ([5.5](../5.5-compute-origin/), [5.7](../5.7-ai-worker/)).
-{{% /notice %}}
+**Notes:** The pipeline does not change the database schema and does not deploy the Lambda worker: both are deliberate, reviewed steps ([5.5](../5.5-compute-origin/), [5.7](../5.7-ai-worker/)).

@@ -37,9 +37,7 @@ CloudTrail records every API call in every region to the application bucket unde
 aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-audit --template-file infra/v3/audit.yaml
 ```
 
-{{% notice info %}}
-The **Alarms** page also lists two `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` alarms that AWS creates when the CPU 60 % target-tracking policy is attached to the Auto Scaling group: **AlarmHigh** (CPU high, add an instance) and **AlarmLow** (CPU below 42 %, remove an instance). Under light load **AlarmLow stays in ALARM almost all day; this is normal**, not an incident, and it cannot remove an instance because `MinSize` is 2 ([5.5](../5.5-compute-origin/)). Their action is the `ScaleOnCpu` scaling policy, so they send no SNS e-mail. Do not delete or edit them by hand, because Auto Scaling manages them. Typing `fcaj-v3` in the filter box does not hide them, because their names contain that text too, so the list shows 9 alarms: the seven above plus these two.
-{{% /notice %}}
+**Notes:** The **Alarms** page also lists two `TargetTracking-fcaj-v3-runtime-AutoScalingGroup-…` alarms that AWS creates when the CPU 60 % target-tracking policy is attached to the Auto Scaling group: **AlarmHigh** (CPU high, add an instance) and **AlarmLow** (CPU below 42 %, remove an instance). Under light load **AlarmLow stays in ALARM almost all day; this is normal**, not an incident, and it cannot remove an instance because `MinSize` is 2 ([5.5](../5.5-compute-origin/)). Their action is the `ScaleOnCpu` scaling policy, so they send no SNS e-mail. Do not delete or edit them by hand, because Auto Scaling manages them. Typing `fcaj-v3` in the filter box does not hide them, because their names contain that text too, so the list shows 9 alarms: the seven above plus these two.
 
 ![CloudWatch alarms list](/images/5-Workshop/5.10-Testing-Validation/alarms-ok.png)
 

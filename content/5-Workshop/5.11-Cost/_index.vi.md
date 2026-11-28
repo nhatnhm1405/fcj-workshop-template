@@ -45,9 +45,7 @@ Hai link trên gồm hạ tầng AWS. SQS, Lambda, SES và SNS nằm trong free 
 - **Trong 12 tháng** (9 tháng giữa các mùa + 3 tháng thi): khoảng **1.917 USD**.
 - **Cấu hình đang chạy khi demo**: 2 instance API (mỗi AZ một), 1 NAT gateway, RDS Single-AZ, khoảng **148 USD/tháng**, tức 5 USD mỗi ngày.
 
-{{% notice info %}}
-**NAT gateway là khoản lớn nhất**, còn hơn cả máy chủ. Vì vậy traffic S3 đi qua Gateway Endpoint miễn phí, Lambda worker chạy ngoài VPC (gọi DeepSeek không qua NAT), và NAT gateway thứ hai chỉ bật trong mùa thi.
-{{% /notice %}}
+**Lưu ý:** **NAT gateway là khoản lớn nhất**, còn hơn cả máy chủ. Vì vậy traffic S3 đi qua Gateway Endpoint miễn phí, Lambda worker chạy ngoài VPC (gọi DeepSeek không qua NAT), và NAT gateway thứ hai chỉ bật trong mùa thi.
 
 #### Các tối ưu đã áp dụng
 

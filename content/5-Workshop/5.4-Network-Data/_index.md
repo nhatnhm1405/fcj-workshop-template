@@ -91,9 +91,7 @@ This takes 10–20 minutes. What the template creates:
 - The IAM role and instance profile of the API instances.
 - The ACM certificate for `origin.<DOMAIN>`, validated through DNS in the hosted zone.
 
-{{% notice tip %}}
-If the stack waits a long time on `RegionalCertificate`, the name servers at the registrar are not yet the Route 53 ones. Fix step 1 and the certificate validates by itself.
-{{% /notice %}}
+**Notes:** If the stack waits a long time on `RegionalCertificate`, the name servers at the registrar are not yet the Route 53 ones. Fix step 1 and the certificate validates by itself.
 
 Read the outputs; you will need `DatabaseAddress`, `WebBucketDomain` and `MasterSecretArn`:
 
@@ -132,6 +130,4 @@ The team's script generates the database passwords and the origin secret without
 
 The release value comes from the first image build. Build and push it as in [5.9](../5.9-cicd/) step 1, or let the pipeline do it after the stacks exist.
 
-{{% notice warning %}}
-Never paste these values in chat, tickets or Git. The application uses its own logins (`fcaj_v3_runtime`, `fcaj_v3_migration`), not the RDS master user, whose password AWS rotates.
-{{% /notice %}}
+**Notes:** Never paste these values in chat, tickets or Git. The application uses its own logins (`fcaj_v3_runtime`, `fcaj_v3_migration`), not the RDS master user, whose password AWS rotates.

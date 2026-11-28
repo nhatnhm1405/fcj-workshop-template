@@ -98,9 +98,7 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-runtime -
 - **Network**: the two app subnets in `ap-southeast-1a` and `1b` with *Balanced best effort* distribution, so the two instances always sit in different AZs.
 - The group ARN and the ARN of the user that created the launch template (both contain the account ID) are masked.
 
-{{% notice info %}}
-The template sets `MinSize` equal to `DesiredCapacity` and `MaxSize` to 2. With two instances, min = max = 2, so the CPU 60 % target-tracking policy **cannot** add or remove instances: the Auto Scaling group here **replaces failed instances** (ELB health checks) and keeps one instance per AZ. To really scale with load during a contest, keep `MinSize=2` and raise `MaxSize` (for example to 4), accepting the higher EC2 cost.
-{{% /notice %}}
+**Notes:** The template sets `MinSize` equal to `DesiredCapacity` and `MaxSize` to 2. With two instances, min = max = 2, so the CPU 60 % target-tracking policy **cannot** add or remove instances: the Auto Scaling group here **replaces failed instances** (ELB health checks) and keeps one instance per AZ. To really scale with load during a contest, keep `MinSize=2` and raise `MaxSize` (for example to 4), accepting the higher EC2 cost.
 
 ![Target group with two healthy targets](/images/5-Workshop/5.5-Compute-Origin/target-group-healthy.png)
 

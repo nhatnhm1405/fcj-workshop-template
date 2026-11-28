@@ -6,9 +6,7 @@ chapter: false
 pre: " <b> 5.13. </b> "
 ---
 
-{{% notice warning %}}
-Xóa là không lấy lại được. Thống nhất với nhóm trước, sao lưu những gì muốn giữ (snapshot database, file đã upload), và kiểm tra tên tài nguyên trước mỗi lệnh.
-{{% /notice %}}
+**Lưu ý:** Xóa là không lấy lại được. Thống nhất với nhóm trước, sao lưu những gì muốn giữ (snapshot database, file đã upload), và kiểm tra tên tài nguyên trước mỗi lệnh.
 
 #### Cách A. Tạm dừng giữa các buổi (giữ nguyên dữ liệu)
 

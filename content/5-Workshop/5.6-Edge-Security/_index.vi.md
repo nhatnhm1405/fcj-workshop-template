@@ -52,9 +52,7 @@ CloudFront mất 5–15 phút. Template tạo:
 | `/oauth2/authorization/*`, `/login/oauth2/*` | api | CachingDisabled | Bắt đầu và callback OAuth |
 | `/uploads/*` | api | CachingDisabled | Chỉ GET và HEAD |
 
-{{% notice note %}}
-Không route cả `/oauth2/*` hay `/login/*`: React đang dùng `/oauth2/redirect` và `/login`. Ngoài ra, cách quen thuộc "403/404 → index.html" bằng custom error page sẽ biến mọi lỗi API thành trang HTML 200; CloudFront Function chỉ gắn vào behavior S3, nên lỗi API vẫn là JSON.
-{{% /notice %}}
+**Lưu ý:** Không route cả `/oauth2/*` hay `/login/*`: React đang dùng `/oauth2/redirect` và `/login`. Ngoài ra, cách quen thuộc "403/404 → index.html" bằng custom error page sẽ biến mọi lỗi API thành trang HTML 200; CloudFront Function chỉ gắn vào behavior S3, nên lỗi API vẫn là JSON.
 
 **AWS WAF web ACL `fcaj-v3`**
 

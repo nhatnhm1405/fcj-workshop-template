@@ -6,9 +6,7 @@ chapter: false
 pre: " <b> 5.13. </b> "
 ---
 
-{{% notice warning %}}
-Deleting is permanent. Agree with your team first, back up anything you want to keep (database snapshot, uploaded files), and check the resource names before each command.
-{{% /notice %}}
+**Notes:** Deleting is permanent. Agree with your team first, back up anything you want to keep (database snapshot, uploaded files), and check the resource names before each command.
 
 #### Option A. Pause between sessions (keeps all data)
 

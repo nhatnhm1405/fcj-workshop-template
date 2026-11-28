@@ -29,6 +29,4 @@ The video walks through one hackathon from start to finish, from the point of vi
 
 The AWS infrastructure behind each step is covered in sections [5.3](../5.3-architecture/)–[5.10](../5.10-testing-validation/).
 
-{{% notice note %}}
-Demo accounts use addresses under the reserved `.invalid` domain and have no password, so nobody can sign in with them and no e-mail reaches a real person. Real test credentials are never published on this page.
-{{% /notice %}}
+**Notes:** Demo accounts use addresses under the reserved `.invalid` domain and have no password, so nobody can sign in with them and no e-mail reaches a real person. Real test credentials are never published on this page.

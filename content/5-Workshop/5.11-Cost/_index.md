@@ -45,9 +45,7 @@ The two links cover the AWS infrastructure. SQS, Lambda, SES and SNS stay within
 - **Over 12 months** (9 off-season + 3 contest months): about **USD 1,917**.
 - **Configuration running for the demo**: 2 API instances (one per AZ), 1 NAT gateway, RDS Single-AZ, about **USD 148 / month**, or USD 5 per day.
 
-{{% notice info %}}
-The **NAT gateway is the largest item**, more than the servers themselves. That is why S3 traffic goes through the free Gateway Endpoint, the Lambda worker runs outside the VPC (it calls DeepSeek without NAT), and a second NAT gateway is added only for the contest.
-{{% /notice %}}
+**Notes:** The **NAT gateway is the largest item**, more than the servers themselves. That is why S3 traffic goes through the free Gateway Endpoint, the Lambda worker runs outside the VPC (it calls DeepSeek without NAT), and a second NAT gateway is added only for the contest.
 
 #### Optimizations applied
 

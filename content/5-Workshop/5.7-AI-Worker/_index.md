@@ -34,9 +34,7 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-ai-worker
 
 The Lambda role is scoped to exactly what the worker needs: read `poc/inputs/*`, `poc/rubrics/*`, `poc/results/*`, write `poc/results/*`, consume the jobs queue, send to the results queue, read the one DeepSeek parameter, write its own log group (14-day retention).
 
-{{% notice tip %}}
-`TriggerEnabled=false` pauses processing without losing jobs: messages wait in the queue until you turn the trigger back on.
-{{% /notice %}}
+**Notes:** `TriggerEnabled=false` pauses processing without losing jobs: messages wait in the queue until you turn the trigger back on.
 
 ![Lambda fcaj-v3-ai-worker function overview](/images/5-Workshop/5.7-AI-Worker/lambda-overview.png)
 
@@ -85,9 +83,7 @@ sudo bash ai-smoke.sh off
 
 *Under **Per-criteria notes** the AI gives one note per rubric criterion with a reference mark (`[Tham khảo: 8.0/10.0]`). These marks are only suggestions: nothing is written to the score form, and the judge still enters and submits every score. **Presentation** is marked *judged in person*, because it depends on the team's pitch, which the AI cannot see. The footer repeats that the assistant does not assign or change official scores.*
 
-{{% notice note %}}
-The footer still says "Mock assistance for integration testing only": the backend adds this fixed disclaimer to every result, including real DeepSeek ones. The wording is a leftover from testing and should be changed to a production label.
-{{% /notice %}}
+**Notes:** The footer still says "Mock assistance for integration testing only": the backend adds this fixed disclaimer to every result, including real DeepSeek ones. The wording is a leftover from testing and should be changed to a production label.
 
 ![CloudWatch log stream of the Lambda worker](/images/5-Workshop/5.7-AI-Worker/lambda-log.png)
 

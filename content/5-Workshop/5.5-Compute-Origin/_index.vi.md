@@ -98,9 +98,7 @@ aws cloudformation deploy --region ap-southeast-1 --stack-name fcaj-v3-runtime -
 - **Network**: hai subnet app ở `ap-southeast-1a` và `1b`, chia đều kiểu *Balanced best effort*, nên hai máy luôn nằm ở hai AZ khác nhau.
 - ARN của group và ARN của user tạo launch template (có account ID) đã được che.
 
-{{% notice info %}}
-Template đặt `MinSize` bằng `DesiredCapacity` và `MaxSize` là 2. Khi chạy 2 máy, min = max = 2 nên policy target tracking CPU 60 % **không thể** thêm hay bớt máy: Auto Scaling group lúc này làm nhiệm vụ **tự thay máy hỏng** (ELB health check) và giữ mỗi AZ một máy. Muốn co giãn thật theo tải trong mùa thi, giữ `MinSize=2` và nâng `MaxSize` (ví dụ 4), chấp nhận chi phí EC2 tăng theo.
-{{% /notice %}}
+**Lưu ý:** Template đặt `MinSize` bằng `DesiredCapacity` và `MaxSize` là 2. Khi chạy 2 máy, min = max = 2 nên policy target tracking CPU 60 % **không thể** thêm hay bớt máy: Auto Scaling group lúc này làm nhiệm vụ **tự thay máy hỏng** (ELB health check) và giữ mỗi AZ một máy. Muốn co giãn thật theo tải trong mùa thi, giữ `MinSize=2` và nâng `MaxSize` (ví dụ 4), chấp nhận chi phí EC2 tăng theo.
 
 ![Target group với hai target healthy](/images/5-Workshop/5.5-Compute-Origin/target-group-healthy.png)
 
