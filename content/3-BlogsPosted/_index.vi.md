@@ -14,6 +14,12 @@ Các bài viết kỹ thuật của tôi và thành viên cùng nhóm đã đăn
 
 Vì sao website vẫn chậm dù có ALB và nhiều EC2 healthy? Bài viết dùng tình huống các EC2 cùng truy vấn RDS để phân tích sức xử lý tầng ứng dụng, áp lực kết nối, health check và metric cần xem trước khi tăng máy. Trang bài viết có sơ đồ và ảnh xác nhận đã đăng.
 
+### [Blog 2 - ALB định tuyến theo đường dẫn]({{< relref "3-BlogsPosted/3.2-Blog2" >}})
+
+**Tác giả:** Nguyễn Huỳnh Minh Nhật · **Ngày đăng:** 19/11/2026 · [Bài đăng Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2340611743370451)
+
+Bài viết phân tích việc tách luồng xem sản phẩm và tạo đơn vào hai target group với EC2 riêng sau một ALB. Nội dung gồm path-based routing, listener rule priority, khả năng cấp tài nguyên riêng, giới hạn khi còn dùng chung database và hướng kiểm chứng bằng metric. Mô hình mang tính giả định, chưa có kết quả load test.
+
 ### [Blog 3 (Group blog) - Upload lên S3 bằng Presigned URL]({{< relref "3-BlogsPosted/3.3-Blog3" >}})
 
 **Người đăng:** KT Trang (cùng nhóm) · **Ngày đăng:** 04/11/2026 · [Bài đăng Facebook](https://www.facebook.com/groups/awsstudygroupfcj/posts/2325113631586929)

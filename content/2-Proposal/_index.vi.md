@@ -1,12 +1,23 @@
 ---
 title: "Đề xuất SEAL Hackathon Platform trên AWS"
 date: 2026-11-27
+menuTitle: "Proposal"
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-**Người phụ trách:** Nguyễn Huỳnh Minh Nhật, Tech Lead; lớp FCAJ - FPT - Season 4.
+### Thành viên nhóm
+
+**Lớp:** FCAJ - FPT - Season 4.
+
+| Họ và tên | Mã sinh viên | Ngành | Vai trò |
+| --- | --- | --- | --- |
+| Nguyễn Huỳnh Minh Nhật | SE200024 | Kỹ thuật Phần mềm | Tech Lead, Full Stack Developer |
+| Nguyễn Huỳnh Khánh Trang | SE200942 | Kỹ thuật Phần mềm | Frontend Developer |
+| Nguyễn Lê Hữu Khánh | SE200060 | Kỹ thuật Phần mềm | Backend Developer |
+| Trần Vương Quân | SE200931 | Kỹ thuật Phần mềm | Backend Developer |
+| Triệu Minh Quân | SE204710 | Trí tuệ nhân tạo | AI Developer |
 
 Bản đề xuất mô tả kiến trúc mục tiêu, tiêu chí nghiệm thu và dự toán cho SEAL/FCAJ Hackathon. Các tiêu chí và kết quả kỳ vọng là mục tiêu của dự án; minh chứng triển khai và kiểm thử được trình bày trong Workshop.
 
@@ -24,11 +35,11 @@ Kiến trúc mục tiêu chạy tại **Asia Pacific (Singapore) ap-southeast-1*
 **Mục tiêu và tiêu chí hoàn thành**
 | Mục tiêu | Tiêu chí hoàn thành |
 |---|---|
-| Chạy toàn bộ quy trình cuộc thi trên AWS | Sự kiện, đăng ký đội, nộp bài, giám khảo chấm điểm và xếp hạng hoạt động trên môi trường AWS qua domain riêng `sealaws.io.vn` (CloudFront) |
+| Chạy toàn bộ quy trình cuộc thi trên AWS | Sự kiện, đăng ký đội, nộp bài, giám khảo chấm điểm và xếp hạng hoạt động trên môi trường AWS qua domain riêng sealaws.io.vn (CloudFront) |
 | Chịu lỗi trong mùa thi | Tắt một instance API hoặc failover RDS không làm dừng việc nộp bài; Auto Scaling tự thay instance |
 | Hỗ trợ giám khảo bằng AI | Giám khảo yêu cầu phân tích và nhận kết quả đúng schema, có dẫn chứng theo file và dòng; API không phải chờ model |
 | Bảo mật mặc định | Không có tài nguyên public trong app subnet và DB subnet, không SSH, không access key dài hạn, không có secret trong Git hoặc image |
-| Vận hành tự động và giám sát được | Merge vào `main` sẽ triển khai image đã test theo digest; alarm gửi email cho nhóm qua SNS |
+| Vận hành tự động và giám sát được | Merge vào main sẽ triển khai image đã test theo digest; alarm gửi email cho nhóm qua SNS |
 | Kiểm soát chi phí | Có estimate trên Pricing Calculator cho cả hai chế độ; cấu hình cảnh báo Budgets; xóa toàn bộ tài nguyên theo checklist dọn dẹp |
 
 **Trong phạm vi:** chuyển hệ thống web hiện tại lên AWS, Trợ lý AI chấm thi cho repository GitHub public, CI/CD, giám sát, dự toán chi phí và dọn dẹp tài nguyên.
@@ -55,7 +66,7 @@ Kiến trúc mục tiêu chạy tại **Asia Pacific (Singapore) ap-southeast-1*
 - Mở rộng theo mùa giúp chi phí hàng tháng khoảng **132 USD giữa các mùa** và **242 USD trong tháng thi**, theo giá on-demand trước credit. Với nhóm, dự án là bài thực hành về mạng, HA, serverless, bảo mật và CI/CD trên AWS; nền tảng tái sử dụng được cho các mùa SEAL sau.
 
 #### 3. Kiến trúc giải pháp
-Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) trong một VPC `10.20.0.0/16` gồm public subnet, private app subnet và private DB subnet trên hai Availability Zone. Các dịch vụ ứng dụng không cần nằm trong VPC (S3, SQS, Lambda, SES) giữ ở cấp region và được truy cập qua endpoint có xác thực IAM; API truy cập S3 qua **S3 Gateway Endpoint** để lưu lượng file không đi qua NAT gateway.
+Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) trong một VPC 10.20.0.0/16 gồm public subnet, private app subnet và private DB subnet trên hai Availability Zone. Các dịch vụ ứng dụng không cần nằm trong VPC (S3, SQS, Lambda, SES) giữ ở cấp region và được truy cập qua endpoint có xác thực IAM; API truy cập S3 qua **S3 Gateway Endpoint** để lưu lượng file không đi qua NAT gateway.
 
 {{< event-photo src="images/5-Workshop/5.3-Architecture/seal-aws-v3.webp" alt="Kiến trúc SEAL trên AWS với hai AZ, CloudFront, ALB, EC2, RDS và Lambda AI worker." caption="Sơ đồ kiến trúc v3 của nhóm, dùng chung với phần Workshop." >}}
 
@@ -65,15 +76,15 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 |---|---|
 | 1 | Người dùng mở React SPA; trình duyệt gửi request HTTPS tới CloudFront (DNS ở Route 53, lọc bởi WAF, chứng chỉ từ ACM us-east-1). |
 | 2 | CloudFront phục vụ file tĩnh từ S3 bucket frontend private qua Origin Access Control. |
-| 3 | CloudFront chuyển `/api/*` tới Application Load Balancer; ALB chuyển tiếp tới Auto Scaling group qua HTTPS cổng 8443. |
+| 3 | CloudFront chuyển /api/\* tới Application Load Balancer; ALB chuyển tiếp tới Auto Scaling group qua HTTPS cổng 8443. |
 | 4 | API đọc và ghi dữ liệu nghiệp vụ trong RDS for MySQL (primary ở AZ A). |
 | 5 | API lưu avatar, đề thi và đọc kết quả AI trong S3 bucket ứng dụng qua S3 Gateway Endpoint. |
 | 6 | Các lời gọi ra ngoài (GitHub API để lấy commit SHA, cây thư mục và tối đa 50 file nguồn của repository; trao đổi token OAuth) đi qua NAT gateway và Internet Gateway. |
 | 7 | Khi giám khảo yêu cầu phân tích, API ghi snapshot (manifest, source, rubric) vào S3 bucket ứng dụng, lưu job và outbox trong RDS, rồi gửi job vào hàng đợi SQS Jobs. |
 | 8 | SQS kích hoạt Lambda AI worker. |
-| 9 | Lambda đọc snapshot từ S3 (kiểm tra checksum và kích thước) và ghi kết quả JSON đã kiểm tra schema vào S3 bucket ứng dụng (`results/{jobId}/output.json`, chỉ ghi một lần). |
+| 9 | Lambda đọc snapshot từ S3 (kiểm tra checksum và kích thước) và ghi kết quả JSON đã kiểm tra schema vào S3 bucket ứng dụng (results/{jobId}/output.json, chỉ ghi một lần). |
 | 10 | Lambda gọi DeepSeek API với bản snapshot repository đã được làm sạch và giới hạn kích thước. |
-| 11 | Lambda gửi sự kiện `COMPLETED` hoặc `FAILED` vào hàng đợi SQS Results. |
+| 11 | Lambda gửi sự kiện COMPLETED hoặc FAILED vào hàng đợi SQS Results. |
 | 12 | API nhận sự kiện từ hàng đợi Results, kiểm tra hợp lệ và cập nhật trạng thái job trong RDS. |
 | 13 | API gửi email OTP và email phê duyệt qua Amazon SES. |
 | 14 | Trình duyệt đăng nhập bằng Google hoặc GitHub OAuth. |
@@ -83,10 +94,10 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 
 #### Các dịch vụ AWS sử dụng
 - **Amazon Route 53**: hosted zone và bản ghi DNS cho frontend và API.
-- **Amazon CloudFront**: CDN và điểm vào HTTPS duy nhất; SPA fallback về `index.html`; origin cho `/api/*` là ALB.
+- **Amazon CloudFront**: CDN và điểm vào HTTPS duy nhất; SPA fallback về index.html; origin cho /api/\* là ALB.
 - **AWS WAF**: web ACL gắn với CloudFront, dùng ba AWS managed rule group (IP reputation, known bad inputs, common) và hai rate-based rule cho các endpoint đăng nhập, đăng ký, quên mật khẩu/OTP và OAuth.
 - **AWS Certificate Manager**: chứng chỉ public cho CloudFront (us-east-1) và ALB (ap-southeast-1).
-- **Amazon VPC**: hai AZ, public subnet (NAT), private app subnet, private DB subnet, Internet Gateway, S3 Gateway Endpoint, ba security group (`sg-alb`, `sg-app`, `sg-db`).
+- **Amazon VPC**: hai AZ, public subnet (NAT), private app subnet, private DB subnet, Internet Gateway, S3 Gateway Endpoint, ba security group (sg-alb, sg-app, sg-db).
 - **Elastic Load Balancing (ALB)**: listener HTTPS, health check, target group cổng 8443.
 - **Amazon EC2 Auto Scaling**: API Spring Boot chạy trong Docker; tối thiểu 1 instance giữa các mùa, 2 instance (mỗi AZ một) trong mùa thi.
 - **NAT Gateway**: kết nối Internet chiều ra cho instance private; NAT thứ hai ở AZ B chỉ bật trong mùa thi.
@@ -94,9 +105,9 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 - **Amazon S3**: bucket frontend (chỉ CloudFront đọc) và bucket ứng dụng (file, kết quả AI, log CloudTrail, tách theo prefix).
 - **Amazon SQS**: hàng đợi Jobs và Results, mỗi hàng đợi có một DLQ.
 - **AWS Lambda**: AI worker viết bằng Python (đọc snapshot từ S3, che secret, giới hạn kích thước, gọi DeepSeek, kiểm tra schema đầu ra).
-- **Amazon SES**: email giao dịch từ `no-reply@sealaws.io.vn`, domain đã xác minh với DKIM; đang ở sandbox, cần xin production access trước khi gửi cho người dùng thật.
+- **Amazon SES**: email giao dịch từ no-reply@sealaws.io.vn, domain đã xác minh với DKIM; đang ở sandbox, cần xin production access trước khi gửi cho người dùng thật.
 - **AWS Systems Manager**: Parameter Store (SecureString) và Run Command.
-- **AWS KMS, AWS IAM, AWS STS**: khóa mã hóa do AWS quản lý (`aws/ssm`, `aws/rds`, `aws/s3`), role theo nguyên tắc quyền tối thiểu, liên kết OIDC cho GitHub Actions.
+- **AWS KMS, AWS IAM, AWS STS**: khóa mã hóa do AWS quản lý (aws/ssm, aws/rds, aws/s3), role theo nguyên tắc quyền tối thiểu, liên kết OIDC cho GitHub Actions.
 - **Amazon ECR**: image API gắn tag theo commit SHA, triển khai theo digest.
 - **Amazon CloudWatch, Amazon SNS, AWS CloudTrail, AWS Budgets**: log, metric, alarm, thông báo, audit API và cảnh báo chi phí.
 
@@ -120,10 +131,10 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 | Cost Optimization | Mở rộng và thu nhỏ theo mùa, serverless trả theo lượt dùng cho AI và hàng đợi, tận dụng Free Tier, instance burstable đúng kích thước, cảnh báo Budgets và checklist dọn dẹp |
 
 #### Thiết kế thành phần
-- **Frontend:** React 18 + TypeScript + Vite. `VITE_API_URL` được gán lúc build trong CI. Asset có hash được cache lâu; `index.html` cache ngắn và được invalidate sau mỗi lần deploy.
-- **Bảo mật mạng:** `sg-alb` chỉ nhận HTTPS từ prefix list origin-facing của CloudFront; `sg-app` chỉ nhận 8443 từ `sg-alb`; `sg-db` chỉ nhận 3306 từ `sg-app`. App subnet và DB subnet không có IP public. Không dùng SSH; quản trị qua Session Manager và Run Command.
-- **API:** Java 21 Spring Boot trong Docker, đọc cấu hình từ Parameter Store bằng instance role. Schema database do Flyway quản lý; runtime dùng `ddl-auto=validate`.
-- **Vòng đời AI job:** `PENDING_DISPATCH -> QUEUED -> SUCCEEDED | FAILED`. Message job (`fcaj.ai.message.v1`) gồm `jobId`, `submissionId`, `commitSha`, `inputRevision`, `schemaVersion` và tham chiếu S3 tới manifest, source, rubric kèm SHA-256. API lưu job và bản ghi outbox trong cùng một transaction nên crash không làm mất job; consumer xử lý idempotent vì SQS giao message ít nhất một lần.
+- **Frontend:** React 18 + TypeScript + Vite. VITE\_API\_URL được gán lúc build trong CI. Asset có hash được cache lâu; index.html cache ngắn và được invalidate sau mỗi lần deploy.
+- **Bảo mật mạng:** sg-alb chỉ nhận HTTPS từ prefix list origin-facing của CloudFront; sg-app chỉ nhận 8443 từ sg-alb; sg-db chỉ nhận 3306 từ sg-app. App subnet và DB subnet không có IP public. Không dùng SSH; quản trị qua Session Manager và Run Command.
+- **API:** Java 21 Spring Boot trong Docker, đọc cấu hình từ Parameter Store bằng instance role. Schema database do Flyway quản lý; runtime dùng ddl-auto=validate.
+- **Vòng đời AI job:** PENDING\_DISPATCH -> QUEUED -> SUCCEEDED \| FAILED. Message job (fcaj.ai.message.v1) gồm jobId, submissionId, commitSha, inputRevision, schemaVersion và tham chiếu S3 tới manifest, source, rubric kèm SHA-256. API lưu job và bản ghi outbox trong cùng một transaction nên crash không làm mất job; consumer xử lý idempotent vì SQS giao message ít nhất một lần.
 - **An toàn của AI worker:** không bao giờ chạy code của repository; backend chỉ lấy file văn bản có đuôi cho phép, bỏ thư mục ẩn, thư viện phụ thuộc, build output, file lock và file lớn hơn 100 KB, chọn tối đa 50 file liên quan nhất (tổng tối đa 1 MB) và kiểm tra hash từng file; Lambda che secret và cắt còn tối đa 240.000 ký tự trước khi gửi tới model; tiêu chí thuyết trình chỉ do giám khảo chấm, AI không chấm; loại bỏ kết quả không khớp schema đầu ra. Visibility timeout của SQS đặt lớn hơn timeout của Lambda; message lỗi chuyển vào DLQ sau số lần thử giới hạn.
 - **Phân quyền:** chỉ giám khảo được phân công vào vòng thi và ban tổ chức mới được yêu cầu hoặc xem kết quả AI. AI không bao giờ ghi vào bảng Score chính thức.
 - **Giám sát:** log của API và Lambda trên CloudWatch; alarm cho ALB 5xx, target không healthy, CPU và dung lượng trống của RDS, số message trong DLQ và tuổi của message cũ nhất.
@@ -137,9 +148,9 @@ Nền tảng dùng kiến trúc ba tầng (biên, ứng dụng, dữ liệu) tro
 5. **Kiểm thử, viết tài liệu và dọn dẹp:** kiểm thử bảo mật âm tính, kiểm thử failover và tải, kiểm thử restore, viết workshop, báo cáo chi phí cuối cùng và dọn tài nguyên.
 
 **Yêu cầu kỹ thuật**
-- **Ứng dụng:** React 18/TypeScript/Vite, Java 21/Spring Boot/Spring Security/JPA, MySQL 8.4 với Flyway, worker Python 3 dùng `boto3` và kiểm tra schema đầu vào/đầu ra.
+- **Ứng dụng:** React 18/TypeScript/Vite, Java 21/Spring Boot/Spring Security/JPA, MySQL 8.4 với Flyway, worker Python 3 dùng boto3 và kiểm tra schema đầu vào/đầu ra.
 - **AWS:** thiết kế VPC trên hai AZ, ALB và launch template của Auto Scaling, RDS Multi-AZ, CloudFront OAC và custom origin, rule WAF, IAM quyền tối thiểu và trust policy OIDC, SQS + Lambda event source mapping, Parameter Store và KMS.
-- **Infrastructure as Code:** template AWS CloudFormation cho toàn bộ hạ tầng: `infra/cloudformation/poc.yaml` (bucket dữ liệu, SQS + DLQ, ECR, log group) và `infra/v3/*.yaml` (base, runtime, edge, ai-worker, ses, cicd, monitoring, audit).
+- **Infrastructure as Code:** template AWS CloudFormation cho toàn bộ hạ tầng: infra/cloudformation/poc.yaml (bucket dữ liệu, SQS + DLQ, ECR, log group) và infra/v3/\*.yaml (base, runtime, edge, ai-worker, ses, cicd, monitoring, audit).
 - **CI/CD:** GitHub Actions chạy JUnit, test tích hợp MySQL 8.4 và Vitest, build image một lần, đẩy lên ECR và triển khai đúng digest đó bằng Run Command, sau đó kiểm tra health endpoint; rollback bằng cách triển khai lại digest trước.
 - **Kiểm thử:** JUnit/Mockito, Vitest, pytest và k6 để kiểm thử tải cho API nộp bài và chấm điểm.
 

@@ -1,12 +1,23 @@
 ---
 title: "SEAL Hackathon Platform on AWS Proposal"
 date: 2026-11-27
+menuTitle: "Proposal"
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-**Owner:** Nguyen Huynh Minh Nhat, Tech Lead; class FCAJ - FPT - Season 4.
+### Team Members
+
+**Class:** FCAJ - FPT - Season 4.
+
+| Full name | Student ID | Major | Role |
+| --- | --- | --- | --- |
+| Nguyễn Huỳnh Minh Nhật | SE200024 | Software Engineering | Tech Lead, Full Stack Developer |
+| Nguyễn Huỳnh Khánh Trang | SE200942 | Software Engineering | Frontend Developer |
+| Nguyễn Lê Hữu Khánh | SE200060 | Software Engineering | Backend Developer |
+| Trần Vương Quân | SE200931 | Software Engineering | Backend Developer |
+| Triệu Minh Quân | SE204710 | Artificial Intelligence | AI Developer |
 
 This proposal describes the target architecture, acceptance criteria and cost estimates for SEAL/FCAJ Hackathon. Success criteria and expected outcomes are project targets; deployment and test evidence are documented in the Workshop.
 
@@ -24,11 +35,11 @@ The target architecture runs in **Asia Pacific (Singapore) ap-southeast-1**. The
 **Objectives and success criteria**
 | Objective | Success criterion |
 |---|---|
-| Run the full contest flow on AWS | Event, team registration, submission, judge scoring and ranking work on the AWS environment through the custom domain `sealaws.io.vn` (CloudFront) |
+| Run the full contest flow on AWS | Event, team registration, submission, judge scoring and ranking work on the AWS environment through the custom domain sealaws.io.vn (CloudFront) |
 | Tolerate failures during contest season | Terminating one API instance, or failing over RDS, does not stop submissions; Auto Scaling replaces the instance automatically |
 | Support judges with AI | A judge requests an analysis and receives a schema-valid result with file and line evidence; the API never waits for the model |
 | Secure by default | No public app or DB subnet resources, no SSH, no long-term access keys, no secrets in Git or images |
-| Automated and observable operations | A merge to `main` deploys the tested image by digest; alarms notify the team by email through SNS |
+| Automated and observable operations | A merge to main deploys the tested image by digest; alarms notify the team by email through SNS |
 | Controlled cost | A Pricing Calculator estimate for both modes; Budgets alerts configured; all resources removed by the clean-up checklist |
 
 **In scope:** migration of the existing web system to AWS, AI Judge Assistant for public GitHub repositories, CI/CD, monitoring, cost estimation and clean-up.
@@ -55,7 +66,7 @@ The target architecture runs in **Asia Pacific (Singapore) ap-southeast-1**. The
 - Seasonal scaling keeps the monthly bill around **USD 132 between seasons** and **USD 242 during a contest month**, at on-demand prices before credits. For the team, the project is a hands-on study of networking, HA, serverless, security and CI/CD on AWS, and the platform is reusable for future SEAL seasons.
 
 #### 3. Solution Architecture
-The platform uses a three-tier architecture (edge, application, data) inside one VPC `10.20.0.0/16` with public, private app and private DB subnets in two Availability Zones. Application services that do not need a VPC (S3, SQS, Lambda, SES) stay regional and are reached through IAM-authorised endpoints; the API reaches S3 through an **S3 Gateway Endpoint** so that file traffic does not pass through the NAT gateway.
+The platform uses a three-tier architecture (edge, application, data) inside one VPC 10.20.0.0/16 with public, private app and private DB subnets in two Availability Zones. Application services that do not need a VPC (S3, SQS, Lambda, SES) stay regional and are reached through IAM-authorised endpoints; the API reaches S3 through an **S3 Gateway Endpoint** so that file traffic does not pass through the NAT gateway.
 
 {{< event-photo src="images/5-Workshop/5.3-Architecture/seal-aws-v3.webp" alt="SEAL AWS architecture across two AZs with CloudFront, ALB, EC2, RDS and a Lambda AI worker." caption="The team architecture diagram v3, also used in the Workshop section." >}}
 
@@ -65,15 +76,15 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 |---|---|
 | 1 | Users open the React SPA; the browser sends HTTPS requests to CloudFront (DNS in Route 53, filtered by WAF, certificate from ACM us-east-1). |
 | 2 | CloudFront serves static files from the private frontend S3 bucket through Origin Access Control. |
-| 3 | CloudFront forwards `/api/*` to the Application Load Balancer, which sends traffic to the Auto Scaling group over HTTPS port 8443. |
+| 3 | CloudFront forwards /api/\* to the Application Load Balancer, which sends traffic to the Auto Scaling group over HTTPS port 8443. |
 | 4 | The API reads and writes business data in RDS for MySQL (primary in AZ A). |
 | 5 | The API stores avatars, problem statements and reads AI results in the application S3 bucket through the S3 Gateway Endpoint. |
 | 6 | Outbound calls (GitHub API to read the commit SHA, the file tree and up to 50 source files of the repository; OAuth token exchange) leave through the NAT gateway and Internet Gateway. |
 | 7 | When a judge requests an analysis, the API writes the snapshot (manifest, source, rubric) to the application S3 bucket, saves the job and an outbox row in RDS, then sends a job message to the SQS Jobs queue. |
 | 8 | SQS triggers the Lambda AI worker. |
-| 9 | Lambda reads the snapshot from S3 (checksum and size verified) and writes the schema-validated JSON result to the application S3 bucket (`results/{jobId}/output.json`, write-once). |
+| 9 | Lambda reads the snapshot from S3 (checksum and size verified) and writes the schema-validated JSON result to the application S3 bucket (results/{jobId}/output.json, write-once). |
 | 10 | Lambda calls the DeepSeek API with a size-limited, cleaned snapshot of the repository. |
-| 11 | Lambda sends a `COMPLETED` or `FAILED` event to the SQS Results queue. |
+| 11 | Lambda sends a COMPLETED or FAILED event to the SQS Results queue. |
 | 12 | The API consumes the Results queue, validates the event and updates the job state in RDS. |
 | 13 | The API sends OTP and approval emails through Amazon SES. |
 | 14 | The browser signs in with Google or GitHub OAuth. |
@@ -83,10 +94,10 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 
 #### AWS Services Used
 - **Amazon Route 53**: hosted zone and DNS records for the frontend and API.
-- **Amazon CloudFront**: CDN and single HTTPS entry point; SPA fallback to `index.html`; origin for `/api/*` is the ALB.
+- **Amazon CloudFront**: CDN and single HTTPS entry point; SPA fallback to index.html; origin for /api/\* is the ALB.
 - **AWS WAF**: web ACL on CloudFront with three AWS managed rule groups (IP reputation, known bad inputs, common) and two rate-based rules for the login, registration, password reset/OTP and OAuth endpoints.
 - **AWS Certificate Manager**: public certificates for CloudFront (us-east-1) and the ALB (ap-southeast-1).
-- **Amazon VPC**: two AZs, public subnets (NAT), private app subnets, private DB subnets, Internet Gateway, S3 Gateway Endpoint, three security groups (`sg-alb`, `sg-app`, `sg-db`).
+- **Amazon VPC**: two AZs, public subnets (NAT), private app subnets, private DB subnets, Internet Gateway, S3 Gateway Endpoint, three security groups (sg-alb, sg-app, sg-db).
 - **Elastic Load Balancing (ALB)**: HTTPS listener, health checks, target group on port 8443.
 - **Amazon EC2 Auto Scaling**: Spring Boot API in Docker; minimum 1 instance between seasons, 2 instances (one per AZ) in contest season.
 - **NAT Gateway**: outbound Internet for private instances; a second NAT in AZ B only in contest season.
@@ -94,9 +105,9 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 - **Amazon S3**: frontend bucket (CloudFront only) and application bucket (files, AI results, CloudTrail logs under separate prefixes).
 - **Amazon SQS**: Jobs and Results queues, each with a DLQ.
 - **AWS Lambda**: Python AI worker (reads the snapshot from S3, masks secrets, enforces size limits, calls DeepSeek, validates the output schema).
-- **Amazon SES**: transactional emails from `no-reply@sealaws.io.vn`, domain verified with DKIM; still in the sandbox, production access is required before mailing real users.
+- **Amazon SES**: transactional emails from no-reply@sealaws.io.vn, domain verified with DKIM; still in the sandbox, production access is required before mailing real users.
 - **AWS Systems Manager**: Parameter Store (SecureString) and Run Command.
-- **AWS KMS, AWS IAM, AWS STS**: AWS managed encryption keys (`aws/ssm`, `aws/rds`, `aws/s3`), least-privilege roles, OIDC federation for GitHub Actions.
+- **AWS KMS, AWS IAM, AWS STS**: AWS managed encryption keys (aws/ssm, aws/rds, aws/s3), least-privilege roles, OIDC federation for GitHub Actions.
 - **Amazon ECR**: API images tagged by commit SHA, deployed by digest.
 - **Amazon CloudWatch, Amazon SNS, AWS CloudTrail, AWS Budgets**: logs, metrics, alarms, notifications, API audit and cost alerts.
 
@@ -120,10 +131,10 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 | Cost Optimization | Seasonal scale up and down, serverless pay-per-use for AI and queues, Free Tier usage, right-sized burstable instances, Budgets alerts and clean-up checklist |
 
 #### Component Design
-- **Frontend:** React 18 + TypeScript + Vite. `VITE_API_URL` is set at build time in CI. Hashed assets are cached long; `index.html` is short-cached and invalidated after each deploy.
-- **Network security:** `sg-alb` accepts HTTPS only from the CloudFront origin-facing prefix list; `sg-app` accepts 8443 only from `sg-alb`; `sg-db` accepts 3306 only from `sg-app`. App and DB subnets have no public IPs. No SSH; administration uses Session Manager and Run Command.
-- **API:** Java 21 Spring Boot on Docker, reading configuration from Parameter Store with the instance role. Database schema is managed by Flyway; runtime uses `ddl-auto=validate`.
-- **AI job lifecycle:** `PENDING_DISPATCH -> QUEUED -> SUCCEEDED | FAILED`. The job message (`fcaj.ai.message.v1`) carries `jobId`, `submissionId`, `commitSha`, `inputRevision`, `schemaVersion` and S3 references to the manifest, source and rubric with their SHA-256. The API saves the job and an outbox row in one transaction, so a crash cannot lose a job; consumers are idempotent because SQS delivers at least once.
+- **Frontend:** React 18 + TypeScript + Vite. VITE\_API\_URL is set at build time in CI. Hashed assets are cached long; index.html is short-cached and invalidated after each deploy.
+- **Network security:** sg-alb accepts HTTPS only from the CloudFront origin-facing prefix list; sg-app accepts 8443 only from sg-alb; sg-db accepts 3306 only from sg-app. App and DB subnets have no public IPs. No SSH; administration uses Session Manager and Run Command.
+- **API:** Java 21 Spring Boot on Docker, reading configuration from Parameter Store with the instance role. Database schema is managed by Flyway; runtime uses ddl-auto=validate.
+- **AI job lifecycle:** PENDING\_DISPATCH -> QUEUED -> SUCCEEDED \| FAILED. The job message (fcaj.ai.message.v1) carries jobId, submissionId, commitSha, inputRevision, schemaVersion and S3 references to the manifest, source and rubric with their SHA-256. The API saves the job and an outbox row in one transaction, so a crash cannot lose a job; consumers are idempotent because SQS delivers at least once.
 - **AI worker safety:** never runs code from the repository; the backend takes only text files with allowed extensions, skips hidden folders, dependencies, build output, lock files and files over 100 KB, keeps the 50 most relevant files (1 MB total) and verifies each file hash; Lambda masks secrets and truncates to 240,000 characters before calling the model; presentation criteria are left to the judges and never scored by AI; rejects results that do not match the output schema. SQS visibility timeout is set above the Lambda timeout, and failed messages go to the DLQ after a fixed number of retries.
 - **Access control:** only judges assigned to the round, and coordinators, can request or read an AI result. The AI never writes to the official Score table.
 - **Observability:** CloudWatch logs from the API and Lambda; alarms on ALB 5xx, unhealthy targets, RDS CPU and free storage, DLQ depth and oldest message age.
@@ -137,9 +148,9 @@ The platform uses a three-tier architecture (edge, application, data) inside one
 5. **Test, document and clean up:** security negative tests, failover and load tests, restore test, workshop write-up, final cost report and resource cleanup.
 
 **Technical Requirements**
-- **Application:** React 18/TypeScript/Vite, Java 21/Spring Boot/Spring Security/JPA, MySQL 8.4 with Flyway, Python 3 worker with `boto3` and Pydantic-style schema validation.
+- **Application:** React 18/TypeScript/Vite, Java 21/Spring Boot/Spring Security/JPA, MySQL 8.4 with Flyway, Python 3 worker with boto3 and Pydantic-style schema validation.
 - **AWS:** VPC design across two AZs, ALB and Auto Scaling launch templates, RDS Multi-AZ, CloudFront OAC and custom origins, WAF rules, IAM least privilege and OIDC trust policies, SQS + Lambda event source mapping, Parameter Store and KMS.
-- **Infrastructure as Code:** AWS CloudFormation templates for the whole infrastructure: `infra/cloudformation/poc.yaml` (data bucket, SQS + DLQ, ECR, log group) and `infra/v3/*.yaml` (base, runtime, edge, ai-worker, ses, cicd, monitoring, audit).
+- **Infrastructure as Code:** AWS CloudFormation templates for the whole infrastructure: infra/cloudformation/poc.yaml (data bucket, SQS + DLQ, ECR, log group) and infra/v3/\*.yaml (base, runtime, edge, ai-worker, ses, cicd, monitoring, audit).
 - **CI/CD:** GitHub Actions runs JUnit, MySQL 8.4 integration tests and Vitest, builds the image once, pushes it to ECR and deploys the same digest with Run Command, then checks the health endpoint; rollback redeploys the previous digest.
 - **Testing:** JUnit/Mockito, Vitest, pytest, and k6 for load on the submission and scoring APIs.
 
