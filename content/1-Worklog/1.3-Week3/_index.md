@@ -35,9 +35,11 @@ I also attended the office for Fireside Chat with Dr. Werner on 2 October 2026.
 - **Speaker:** Dr. Werner Vogels, introduced as Amazon's CTO.
 - **Host:** Huynh Hoang Long.
 
-I attended this session, which is recorded as an office attendance.
+I attended this session, which is recorded as Event 4 and one office attendance.
 
 The [published program](https://luma.com/j4y481jz) covered cloud and AI, operating systems at global scale, innovation and technology leadership. It also listed Q&A and networking.
+
+[View Event 4 and attendance photos]({{< relref "4-EventParticipated/4.4-Event4" >}}).
 
 ### Week 3 achievements
 

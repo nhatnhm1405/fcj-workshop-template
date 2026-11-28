@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong thời gian thực tập, tôi đã tham gia ba sự kiện công nghệ để tìm hiểu thêm về Cloud, AI và kinh nghiệm kỹ thuật từ cộng đồng.
+Trong thời gian thực tập, tôi đã tham gia bốn sự kiện công nghệ để tìm hiểu thêm về Cloud, AI và kinh nghiệm kỹ thuật từ cộng đồng.
 
 ### [Event 1: Buildrathon Kickoff](4.1-event1/)
 
@@ -44,3 +44,13 @@ Trong thời gian thực tập, tôi đã tham gia ba sự kiện công nghệ �
 &emsp;**Role:** Attendee
 
 &emsp;**Overview:** Community talks and networking focused on technology trends, practical experience and ideas shared by industry professionals.
+
+### [Event 4: Fireside Chat with Dr. Werner Vogels]({{< relref "4-EventParticipated/4.4-Event4" >}})
+
+&emsp;**Ngày và giờ:** 02/10/2026, 08:30–12:00 (UTC+7)
+
+&emsp;**Địa điểm:** Bitexco Financial Tower, số 2 Hải Triều, phường Sài Gòn, TP.HCM
+
+&emsp;**Vai trò:** Người tham dự
+
+&emsp;**Tổng quan:** Buổi trò chuyện với Dr. Werner Vogels về Cloud, AI và kỹ thuật hệ thống quy mô lớn theo chương trình công bố. Trang chi tiết có ảnh check-in và không gian chương trình. Buổi này đồng thời được ghi nhận vào chuyên cần văn phòng.

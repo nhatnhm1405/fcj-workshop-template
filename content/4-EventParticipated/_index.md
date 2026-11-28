@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During my internship, I attended three technology events to learn about cloud, AI and practical engineering experience from the community.
+During my internship, I attended four technology events to learn about cloud, AI and practical engineering experience from the community.
 
 ### [Event 1: Buildrathon Kickoff](4.1-event1/)
 
@@ -44,3 +44,13 @@ During my internship, I attended three technology events to learn about cloud, A
 &emsp;**Role:** Attendee
 
 &emsp;**Overview:** Community talks and networking focused on technology trends, practical experience and ideas shared by industry professionals.
+
+### [Event 4: Fireside Chat with Dr. Werner Vogels]({{< relref "4-EventParticipated/4.4-Event4" >}})
+
+&emsp;**Date and time:** 2 October 2026, 08:30–12:00 (UTC+7)
+
+&emsp;**Location:** Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Overview:** A conversation with Dr. Werner Vogels on cloud, AI and engineering at scale, based on the published program. The article includes my check-in and venue photos. This session is also recorded as an office attendance.

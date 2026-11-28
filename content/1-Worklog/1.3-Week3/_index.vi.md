@@ -35,9 +35,11 @@ Tôi cũng lên văn phòng tham dự Fireside Chat with Dr. Werner ngày 02/10/
 - **Diễn giả:** Dr. Werner Vogels, được giới thiệu là CTO của Amazon.
 - **Người tổ chức:** Huỳnh Hoàng Long.
 
-Tôi đã tham dự và ghi nhận buổi này vào chuyên cần văn phòng.
+Tôi đã tham dự; buổi này được ghi nhận là Event 4 và một buổi chuyên cần văn phòng.
 
 Theo [chương trình công bố](https://luma.com/j4y481jz), các chủ đề gồm Cloud và AI, vận hành hệ thống quy mô toàn cầu, đổi mới và lãnh đạo công nghệ. Chương trình còn liệt kê hỏi đáp và giao lưu.
+
+[Xem Event 4 và ảnh tham dự]({{< relref "4-EventParticipated/4.4-Event4" >}}).
 
 ### Kết quả đạt được tuần 3
 
