@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Triển khai toàn bộ SEAL Hackathon Management System trên AWS
+# Triển khai hệ thống quản lý SEAL Hackathon trên AWS
 
 #### Thành viên nhóm
 
