@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Deploying the SEAL Hackathon Management System on AWS
+# SEAL Hackathon Management System
 
 #### Team Members
 
